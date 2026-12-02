@@ -106,8 +106,37 @@
     .dark .border-dark-600 { border-color: #374151; }
     .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
     html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  </style>
-<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha2/modulo-2-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha2/modulo-2-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha2/modulo-2-2.html" hreflang="es" rel="alternate"/></head>
+  
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
+<link href="https://linnoff88-dev.github.io/arckhe-storm-research/curso/trilha2/modulo-2-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-storm-research/en/curso/trilha2/modulo-2-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-storm-research/es/curso/trilha2/modulo-2-2.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-2-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../../../es/curso/trilha2/modulo-2-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <a class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:text-blue-400 focus:rounded-lg" href="#conteudo">Skip to content</a>
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -230,7 +259,7 @@
 <path d="M250,130 L370,130" fill="none" marker-end="url(#m22-ahg)" stroke="#60a5fa" stroke-width="2.2"></path>
 <rect fill="#0e1b26" height="80" rx="14" stroke="#38bdf8" stroke-width="2" width="270" x="370" y="90"></rect>
 <text fill="#38bdf8" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="505" y="124">2 · in the folder</text>
-<text fill="#bfe6ff" font-family="monospace" font-size="12" text-anchor="middle" x="505" y="148">.claude/skills/storm-research/</text>
+<text fill="#bfe6ff" font-family="monospace" font-size="12" text-anchor="middle" x="505" y="148">.claude/skills/arckhe-storm-research/</text>
 <path d="M640,130 L760,130" fill="none" marker-end="url(#m22-ahg)" stroke="#60a5fa" stroke-width="2.2"></path>
 <g filter="url(#m22-glow)"><rect fill="#0e2030" height="80" rx="14" stroke="url(#m22-grad)" stroke-width="3" width="210" x="760" y="90"></rect></g>
 <text fill="#60a5fa" font-family="Inter,sans-serif" font-size="17" font-weight="700" text-anchor="middle" x="865" y="124">3 · invoke</text>
@@ -241,7 +270,7 @@
 <!-- DOWNLOAD BOX (4 links) -->
 <div class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 rounded-2xl border border-blue-500/30 p-6 sm:p-8 mb-6">
 <h3 class="text-xl font-bold mb-3 flex items-center"><span class="mr-3">⬇️</span> Download the skill and the template</h3>
-<p class="text-neutral-300 mb-2 max-w-3xl">The two files that make up the skill <code class="font-mono text-blue-400 text-sm">storm-research</code>. In the next topic, you'll release them into <code class="font-mono text-sm bg-dark-900/60 px-2 py-0.5 rounded">.claude/skills/storm-research/</code> and the skill works — with no dependencies, scripts, or paid services.</p>
+<p class="text-neutral-300 mb-2 max-w-3xl">The two files that make up the skill <code class="font-mono text-blue-400 text-sm">storm-research</code>. In the next topic, you'll release them into <code class="font-mono text-sm bg-dark-900/60 px-2 py-0.5 rounded">.claude/skills/arckhe-storm-research/</code> and the skill works — with no dependencies, scripts, or paid services.</p>
 <p class="text-xs text-neutral-500 mb-6">Choose PT-BR or EN. You don't need to download both languages — one pair (SKILL.md + template) is enough.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 <div class="bg-dark-900/50 rounded-xl border border-dark-600 p-5">
@@ -273,7 +302,7 @@
 </div>
 <div class="flex items-start space-x-4">
 <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">B</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Move to the skill folder</h4><p class="text-neutral-300 text-sm">Both together in <code class="font-mono">.claude/skills/storm-research/</code> (topic 2).</p></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Move to the skill folder</h4><p class="text-neutral-300 text-sm">Both together in <code class="font-mono">.claude/skills/arckhe-storm-research/</code> (topic 2).</p></div>
 </div>
 <div class="flex items-start space-x-4">
 <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">C</span></div>
@@ -305,10 +334,10 @@
 <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-blue-400">mkdir -p</span> ~/.claude/skills/storm-research
 
 <span class="text-blue-400">mv</span> <span class="text-yellow-400">&lt;PASTA_DOWNLOADS&gt;</span>/storm-research.SKILL.<span class="text-yellow-400">&lt;pt&gt;</span>.md \
-   ~/.claude/skills/storm-research/SKILL.md
+   ~/.claude/skills/arckhe-storm-research/SKILL.md
 
 <span class="text-blue-400">mv</span> <span class="text-yellow-400">&lt;PASTA_DOWNLOADS&gt;</span>/report-template.<span class="text-yellow-400">&lt;pt&gt;</span>.html \
-   ~/.claude/skills/storm-research/report-template.html</pre>
+   ~/.claude/skills/arckhe-storm-research/report-template.html</pre>
 </div>
 <p class="text-xs text-neutral-500 mb-3">Replace the yellow sections: <code class="font-mono">&lt;PASTA_DOWNLOADS&gt;</code> from the folder where the browser saved it (e.g., <code class="font-mono">~/Downloads</code>) e <code class="font-mono">&lt;pt&gt;</code> by <code class="font-mono">pt</code> or <code class="font-mono">en</code>, depending on the language you downloaded. The <code class="font-mono">mv</code> already renames them to their final names.</p>
 <div class="bg-dark-800 rounded-lg border border-dark-600 p-4 mb-6">
@@ -350,11 +379,11 @@
 </div>
 <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-2-t3-p1">How the skill is <strong class="text-neutral-100">text only + native tools</strong>, it’s portable: it runs in other command-line agents that follow the same skills convention. You don’t change anything in the files — <strong class="text-blue-400">only the root folder changes</strong>. The internal folder <code class="font-mono">skills/storm-research/</code> and the two files remain identical.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-2-t3-p1">How the skill is <strong class="text-neutral-100">text only + native tools</strong>, it’s portable: it runs in other command-line agents that follow the same skills convention. You don’t change anything in the files — <strong class="text-blue-400">only the root folder changes</strong>. The internal folder <code class="font-mono">skills/arckhe-storm-research/</code> and the two files remain identical.</p>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-bold text-sm mb-1">Claude Code</div><p class="text-xs text-neutral-400 font-mono break-all">~/.claude/skills/storm-research/</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-bold text-sm mb-1">Codex</div><p class="text-xs text-neutral-400 font-mono break-all">~/.codex/skills/storm-research/</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-bold text-sm mb-1">Other agents</div><p class="text-xs text-neutral-400 font-mono break-all">~/.agents/skills/storm-research/</p></div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-bold text-sm mb-1">Claude Code</div><p class="text-xs text-neutral-400 font-mono break-all">~/.claude/skills/arckhe-storm-research/</p></div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-bold text-sm mb-1">Codex</div><p class="text-xs text-neutral-400 font-mono break-all">~/.codex/skills/arckhe-storm-research/</p></div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-bold text-sm mb-1">Other agents</div><p class="text-xs text-neutral-400 font-mono break-all">~/.agents/skills/arckhe-storm-research/</p></div>
 </div>
 <div class="bg-blue-500/10 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🧳</span> Why this works</h3>
@@ -447,7 +476,7 @@ no meu papel: <span class="text-yellow-400">&lt;o que eu preciso decidir&gt;</sp
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
 <h4 class="font-bold text-blue-400 mb-4">✓ The right way</h4>
 <ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Folder <code class="font-mono">~/.claude/skills/storm-research/</code></span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Folder <code class="font-mono">~/.claude/skills/arckhe-storm-research/</code></span></li>
 <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Both files together in the folder</span></li>
 <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Renamed to <code class="font-mono">SKILL.md</code> e <code class="font-mono">report-template.html</code></span></li>
 <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Reopened the agent after moving the files</span></li>
@@ -459,7 +488,7 @@ no meu papel: <span class="text-yellow-400">&lt;o que eu preciso decidir&gt;</sp
 <p class="font-medium mb-4">Self-recovery (optional): where should the skill's two files go?</p>
 <div class="ARCKHÉ-check-options space-y-2">
 <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">Each file in a different folder</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">Together in ~/.claude/skills/storm-research/</button>
+<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">Together in ~/.claude/skills/arckhe-storm-research/</button>
 <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">In any folder — Claude finds it automatically</button>
 </div>
 <div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
@@ -476,7 +505,7 @@ no meu papel: <span class="text-yellow-400">&lt;o que eu preciso decidir&gt;</sp
 <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Module summary</h2>
 <div class="space-y-4 mb-8">
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">The skill consists of two text files</strong><span class="text-neutral-400"> — SKILL.md + report-template.html, no installer.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">They live together in the skill folder</strong><span class="text-neutral-400"> — ~/.claude/skills/storm-research/, with the final names.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">They live together in the skill folder</strong><span class="text-neutral-400"> — ~/.claude/skills/arckhe-storm-research/, with the final names.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">The same skill is portable</strong><span class="text-neutral-400"> — only the root folder changes in Codex and other agents.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Confirm before running</strong><span class="text-neutral-400"> — ask for the list of skills and provide context about your role.</span></div></div>
 </div>
@@ -517,7 +546,7 @@ no meu papel: <span class="text-yellow-400">&lt;o que eu preciso decidir&gt;</sp
           answer: 1,
           explain: {
             0: 'Nêo: os dois arquivos ficam JUNTOS na mesma pasta da skill, nêo separados.',
-            1: 'Isso: ambos vêo para ~/.claude/skills/storm-research/ — SKILL.md e report-template.html lado a lado.',
+            1: 'Isso: ambos vêo para ~/.claude/skills/arckhe-storm-research/ — SKILL.md e report-template.html lado a lado.',
             2: 'Nêo: o agente só varre pastas dentro de .claude/skills/<nome>/; fora dali ele nêo encontra a skill.'
           }
         });
