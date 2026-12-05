@@ -1,13 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="storm-research" name="ARCKHÉ-course"/>
-<meta content="Module 3.1 — Anatomy of the HTML report: the eight sections of the STORM briefing, from the 60-second summary to references with status tags." name="description"/>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="storm-research" name="ARCKHÉ-course"> <meta content="Module 3.1 — Anatomy of the HTML report: the eight sections of the STORM briefing, from the 60-second summary to references with status tags." name="description"> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -33,17 +55,7 @@
       var a = ACC[p.accent] || ACC.emerald;
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%'); s.setProperty('--accent', 'hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; } catch(e){} }
-  })();
-  </script>
-<title>Module 3.1 · Anatomy of the HTML report | STORM Research</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../../../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <title>Module 3.1 · Anatomy of the HTML report | STORM Research</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="../../../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "storm-research",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -64,485 +76,18 @@
         { "id": "3-4", "title": "3.4 Boas praticas e armadilhas", "topics": 6, "href": "curso/trilha3/modulo-3-4.html" }
       ]}
     ]
-  }
-  </script>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    [data-ARCKHÉ-topic], [id^="topico-"] { scroll-margin-top: 5rem; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
-    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-storm-research/curso/trilha3/modulo-3-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-storm-research/en/curso/trilha3/modulo-3-1.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-storm-research/es/curso/trilha3/modulo-3-1.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-3-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha3/modulo-3-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:text-purple-400 focus:rounded-lg" href="#conteudo">Skip to content</a>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🌩️</span><span class="font-bold text-lg hidden sm:inline">STORM Research</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">Practice</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Advanced</span>
-</a>
-<button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-ARCKHÉ-journey-open="" type="button">
-<span aria-hidden="true">◷</span><span>My journey</span>
-<span aria-hidden="true" class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
-</button>
-<div class="relative">
-<button aria-expanded="false" aria-haspopup="true" class="ARCKHÉ-appearance-trigger" data-ARCKHÉ-appearance-toggle="#appearance-pop" title="Appearance and reading" type="button">
-<span aria-hidden="true">◑</span><span class="hidden sm:inline text-sm">Appearance</span>
-</button>
-<div class="ARCKHÉ-appearance-pop" data-ARCKHÉ-appearance="" data-open="false" id="appearance-pop" style="right:0;">
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Topic</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Dark</button><button data-ARCKHÉ-set-theme="claro" type="button">Clear</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button><button data-ARCKHÉ-set-theme="contraste" type="button">High contrast</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Source</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">System</button><button data-ARCKHÉ-set-font="leitura" type="button">Reading</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Size</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Line spacing</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-leading="1.45" type="button">Compact</button><button data-ARCKHÉ-set-leading="1.7" type="button">Comfortable</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Accent</span><div class="ARCKHÉ-accent-grid">
-<button data-accent="emerald" data-ARCKHÉ-set-accent="emerald" title="Emerald" type="button"></button><button data-accent="blue" data-ARCKHÉ-set-accent="blue" title="Blue" type="button"></button><button data-accent="purple" data-ARCKHÉ-set-accent="purple" title="Purple" type="button"></button><button data-accent="amber" data-ARCKHÉ-set-accent="amber" title="Amber" type="button"></button><button data-accent="teal" data-ARCKHÉ-set-accent="teal" title="Teal" type="button"></button><button data-accent="rose" data-ARCKHÉ-set-accent="rose" title="Rose" type="button"></button>
-</div></div>
-</div>
-</div>
-<button aria-label="Toggle light/dark" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle" title="Toggle light/dark">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav aria-label="Navigation track" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-purple-400" href="../../index.html">Start</a><span>/</span>
-<a class="hover:text-purple-400" href="index.html">Track 3</a><span>/</span>
-<span class="text-purple-400">Module 3.1</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MODULE 3.1</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🗂️ Anatomy of the HTML report</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">The briefing STORM delivers isn’t continuous prose—it’s a document with fixed sections, always in the same order. Knowing each one is what separates “I read the report” from “I know where to look and what to trust.” Here you’ll open all eight sections, from the 60-second summary to the references with status tags.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~40</div><div class="text-xs text-neutral-400">Minutes</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Advanced</div><div class="text-xs text-neutral-400">Level</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Theory</div><div class="text-xs text-neutral-400">Type</div></div>
-</div>
-<div class="mt-6 max-w-md"><div aria-label="Module 3.1 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-ARCKHÉ-meter="modulo:3-1" role="progressbar">
-<div class="ARCKHÉ-meter-label flex items-center justify-between mb-2"><strong class="text-sm">Module progress</strong><span class="ARCKHÉ-meter-pct text-purple-400 font-bold">0%</span></div>
-<div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div><span class="ARCKHÉ-meter-count text-xs text-neutral-400">0 of 6 topics read</span>
-</div></div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10">
-<!-- TOC -->
-<nav aria-label="Page index" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p>
-<ul class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-1">1. 60-second summary</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-2">2. 5 ranked findings</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-3">3. Hidden Connection</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-4">4. The Missing 6th Lens</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-5">5. Actionable insight</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-6">6. Claim safety, boundaries, and references</a></li>
-</ul>
-</nav>
-<main class="ARCKHÉ-prose min-w-0" id="conteudo">
-<!-- TÓPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-1" id="topico-1">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">⏱️ 60-second summary</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t1-p1">The STORM briefing has a <strong class="text-neutral-100">fixed format</strong>: eight sections, always in the same order. Before diving into the first one, look at the full map—so you can read the rest of this module knowing where each piece fits.</p>
-<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="Map of the STORM HTML report: a title bar, the verification banner, and eight labeled blocks with the sections, from the 60-second summary to the references" class="w-full h-auto" role="img" viewbox="0 0 1000 380">
-<defs>
-<lineargradient id="m31-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
-<filter height="180%" id="m31-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m31-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.1" r="1.3"></circle></pattern>
-<marker id="m31-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#c084fc"></path></marker>
-</defs>
-<rect fill="url(#m31-grid)" height="380" width="1000" x="0" y="0"></rect>
-<!-- barra de título -->
-<g filter="url(#m31-glow)"><rect fill="#1a1230" height="44" rx="12" stroke="url(#m31-grad)" stroke-width="2.5" width="920" x="40" y="20"></rect></g>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="500" y="48">report-template.html · STORM briefing</text>
-<!-- banner de verificaçêo -->
-<rect fill="#0e1b26" height="34" rx="9" stroke="#697B93" stroke-width="1.8" width="920" x="40" y="76"></rect>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13" text-anchor="middle" x="500" y="98">verification banner — N/N checked · X fabricated · Y corrected · Z downgraded</text>
-<path d="M500,64 L500,76" fill="none" marker-end="url(#m31-ah)" stroke="#c084fc" stroke-width="1.8"></path>
-<!-- grade de 8 seções -->
-<g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-<!-- linha 1 -->
-<rect fill="#1a1230" height="92" rx="11" stroke="#a855f7" stroke-width="2" width="218" x="40" y="132"></rect><text fill="#e9d5ff" text-anchor="middle" x="149" y="172">1 · 60s summary</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="149" y="194">decision-maker</text>
-<rect fill="#0e1b26" height="92" rx="11" stroke="#697B93" stroke-width="2" width="218" x="274" y="132"></rect><text fill="#bfe6ff" text-anchor="middle" x="383" y="172">2 · 5 findings</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="383" y="194">score 1–10</text>
-<rect fill="#1a1230" height="92" rx="11" stroke="#a855f7" stroke-width="2" width="218" x="508" y="132"></rect><text fill="#e9d5ff" text-anchor="middle" x="617" y="172">3 · Hidden Connection</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="617" y="194">link between lenses</text>
-<rect fill="#0e1b26" height="92" rx="11" stroke="#697B93" stroke-width="2" width="218" x="742" y="132"></rect><text fill="#bfe6ff" text-anchor="middle" x="851" y="172">4 · 6th Lens</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="851" y="194">blind spot</text>
-<!-- linha 2 -->
-<rect fill="#1a1230" height="92" rx="11" stroke="#a855f7" stroke-width="2" width="218" x="40" y="248"></rect><text fill="#e9d5ff" text-anchor="middle" x="149" y="288">5 · Actionable insight</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="149" y="310">3–6 moves</text>
-<rect fill="#0e1b26" height="92" rx="11" stroke="#697B93" stroke-width="2" width="218" x="274" y="248"></rect><text fill="#bfe6ff" text-anchor="middle" x="383" y="288">6 · Claim safety</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="383" y="310">assert/qualify/avoid</text>
-<rect fill="#1a1230" height="92" rx="11" stroke="#a855f7" stroke-width="2" width="218" x="508" y="248"></rect><text fill="#e9d5ff" text-anchor="middle" x="617" y="288">7 · Boundary</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="617" y="310">the key question</text>
-<rect fill="#0e1b26" height="92" rx="11" stroke="#697B93" stroke-width="2" width="218" x="742" y="248"></rect><text fill="#bfe6ff" text-anchor="middle" x="851" y="288">8 · References</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="851" y="310">status tag</text>
-</g>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="500" y="366">top-down reading: from the 60-second overview to the verified source</text>
-</svg>
-</div>
-<p class="text-xs text-neutral-500 mb-6">The purple boxes are the sections of <em>synthesis</em> (the panel author’s interpretation); the cyan boxes come directly from the lenses’ evidence. The verification banner is at the top because it’s the first trust signal you check.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed">The first section is the <strong class="text-purple-400">60-second summary</strong>. It's written for decision-makers: no sensational headlines, no technical dump. The golden rule about order matters here—it <strong class="text-neutral-100">starts with the established fact</strong> (what practically all the lenses confirm) and only then presents <strong class="text-neutral-100">the disputed interpretation</strong> (where they disagree).</p>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🧭</span> The order the summary follows</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">1.</span><span><strong class="text-neutral-100">Established fact</strong> — the firm ground. Example: “X adoption did in fact grow; that’s not in dispute.”</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">2.</span><span><strong class="text-neutral-100">Contested interpretation</strong> — what’s still disputed. Example: “whether this growth translates into returns is exactly where the economist and the skeptic disagree.”</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">3.</span><span><strong class="text-neutral-100">Implication for the reader</strong> — one sentence explaining what this changes for the person making the decision.</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> New here? — “decision-maker level”</h3>
-<p class="text-neutral-300 text-sm">Means writing for someone who will <strong>act</strong> based on the text and doesn’t have 40 minutes for the full report. That’s why the summary gives the verdict with the main nuance already built in — without promising more certainty than the evidence supports.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-2" id="topico-2">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">🏅 5 findings ranked by reliability</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t2-p1">The heart of the report is <strong class="text-purple-400">five findings</strong> — the most important things known about the topic right now. They are ordered <strong class="text-neutral-100">by reliability, from strongest to weakest</strong>, not by discovery order or by which lens spoke. Each finding carries a <strong class="text-neutral-100">score from 1 to 10</strong> and two sets of chips: <em>Powered by</em> e <em>Challenged by</em>, citing the lenses.</p>
-<div class="bg-dark-900 rounded-xl border border-dark-600 p-5 mb-6">
-<div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">finding #1 (structure)</span><span class="text-xs text-neutral-500">illustrative</span></div>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-purple-400">Achado 1</span>  ·  confiabilidade <span class="text-purple-400">9/10</span>
-"A adoçêo cresceu — isso é fato medido em dados oficiais."
+  } </script> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}[data-ARCKHÉ-topic],[id^=topico-]{scroll-margin-top:5rem}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-storm-research/curso/trilha3/modulo-3-1.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-storm-research/en/curso/trilha3/modulo-3-1.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-storm-research/es/curso/trilha3/modulo-3-1.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-3-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">EN</a><a href="../../../es/curso/trilha3/modulo-3-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:text-purple-400 focus:rounded-lg" href="#conteudo">Skip to content</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🌩️</span><span class="font-bold text-lg hidden sm:inline">STORM Research</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Practice</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Advanced</span> </a> <button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-arckhé-journey-open="" type="button"> <span aria-hidden="true">◷</span><span>My journey</span> <span aria-hidden="true" class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge=""></span> </button> <div class="relative"> <button aria-expanded="false" aria-haspopup="true" class="ARCKHÉ-appearance-trigger" data-arckhé-appearance-toggle="#appearance-pop" title="Appearance and reading" type="button"> <span aria-hidden="true">◑</span><span class="hidden sm:inline text-sm">Appearance</span> </button> <div class="ARCKHÉ-appearance-pop" data-arckhé-appearance="" data-open="false" id="appearance-pop" style="right:0"> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Topic</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-theme="ARCKHÉ-dark" type="button">Dark</button><button data-arckhé-set-theme="claro" type="button">Clear</button><button data-arckhé-set-theme="sepia" type="button">Sepia</button><button data-arckhé-set-theme="contraste" type="button">High contrast</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Source</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-font="inter" type="button">Inter</button><button data-arckhé-set-font="system" type="button">System</button><button data-arckhé-set-font="leitura" type="button">Reading</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Size</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-fontscale="100" type="button">A</button><button data-arckhé-set-fontscale="112" type="button">A+</button><button data-arckhé-set-fontscale="125" type="button">A++</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Line spacing</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-leading="1.45" type="button">Compact</button><button data-arckhé-set-leading="1.7" type="button">Comfortable</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Accent</span><div class="ARCKHÉ-accent-grid"> <button data-accent="emerald" data-arckhé-set-accent="emerald" title="Emerald" type="button"></button><button data-accent="blue" data-arckhé-set-accent="blue" title="Blue" type="button"></button><button data-accent="purple" data-arckhé-set-accent="purple" title="Purple" type="button"></button><button data-accent="amber" data-arckhé-set-accent="amber" title="Amber" type="button"></button><button data-accent="teal" data-arckhé-set-accent="teal" title="Teal" type="button"></button><button data-accent="rose" data-arckhé-set-accent="rose" title="Rose" type="button"></button> </div></div> </div> </div> <button aria-label="Toggle light/dark" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle" title="Toggle light/dark"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Navigation track" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-purple-400" href="../../index.html">Start</a><span>/</span> <a class="hover:text-purple-400" href="index.html">Track 3</a><span>/</span> <span class="text-purple-400">Module 3.1</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MODULE 3.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🗂️ Anatomy of the HTML report</h1> <p class="text-lg text-neutral-400 max-w-3xl">The briefing STORM delivers isn’t continuous prose—it’s a document with fixed sections, always in the same order. Knowing each one is what separates “I read the report” from “I know where to look and what to trust.” Here you’ll open all eight sections, from the 60-second summary to the references with status tags.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~40</div><div class="text-xs text-neutral-400">Minutes</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Advanced</div><div class="text-xs text-neutral-400">Level</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Theory</div><div class="text-xs text-neutral-400">Type</div></div> </div> <div class="mt-6 max-w-md"><div aria-label="Module 3.1 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-arckhé-meter="modulo:3-1" role="progressbar"> <div class="ARCKHÉ-meter-label flex items-center justify-between mb-2"><strong class="text-sm">Module progress</strong><span class="ARCKHÉ-meter-pct text-purple-400 font-bold">0%</span></div> <div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div><span class="ARCKHÉ-meter-count text-xs text-neutral-400">0 of 6 topics read</span> </div></div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10"> <nav aria-label="Page index" class="hidden lg:block sticky top-24 self-start" data-arckhé-toc=""> <p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p> <ul class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-1">1. 60-second summary</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-2">2. 5 ranked findings</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-3">3. Hidden Connection</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-4">4. The Missing 6th Lens</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-5">5. Actionable insight</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-6">6. Claim safety, boundaries, and references</a></li> </ul> </nav> <main class="ARCKHÉ-prose min-w-0" id="conteudo"> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-1" id="topico-1"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">⏱️ 60-second summary</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t1-p1">The STORM briefing has a <strong class="text-neutral-100">fixed format</strong>: eight sections, always in the same order. Before diving into the first one, look at the full map—so you can read the rest of this module knowing where each piece fits.</p> <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="Map of the STORM HTML report: a title bar, the verification banner, and eight labeled blocks with the sections, from the 60-second summary to the references" class="w-full h-auto" role="img" viewbox="0 0 1000 380"> <defs> <lineargradient id="m31-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient> <filter height="180%" id="m31-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m31-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.1" r="1.3"></circle></pattern> <marker id="m31-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#c084fc"></path></marker> </defs> <rect fill="url(#m31-grid)" height="380" width="1000" x="0" y="0"></rect> <g filter="url(#m31-glow)"><rect fill="#1a1230" height="44" rx="12" stroke="url(#m31-grad)" stroke-width="2.5" width="920" x="40" y="20"></rect></g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="500" y="48">report-template.html · STORM briefing</text> <rect fill="#0e1b26" height="34" rx="9" stroke="#697B93" stroke-width="1.8" width="920" x="40" y="76"></rect> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13" text-anchor="middle" x="500" y="98">verification banner — N/N checked · X fabricated · Y corrected · Z downgraded</text> <path d="M500,64 L500,76" fill="none" marker-end="url(#m31-ah)" stroke="#c084fc" stroke-width="1.8"></path> <g font-family="Inter,sans-serif" font-size="13" font-weight="600"> <rect fill="#1a1230" height="92" rx="11" stroke="#a855f7" stroke-width="2" width="218" x="40" y="132"></rect><text fill="#e9d5ff" text-anchor="middle" x="149" y="172">1 · 60s summary</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="149" y="194">decision-maker</text> <rect fill="#0e1b26" height="92" rx="11" stroke="#697B93" stroke-width="2" width="218" x="274" y="132"></rect><text fill="#bfe6ff" text-anchor="middle" x="383" y="172">2 · 5 findings</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="383" y="194">score 1–10</text> <rect fill="#1a1230" height="92" rx="11" stroke="#a855f7" stroke-width="2" width="218" x="508" y="132"></rect><text fill="#e9d5ff" text-anchor="middle" x="617" y="172">3 · Hidden Connection</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="617" y="194">link between lenses</text> <rect fill="#0e1b26" height="92" rx="11" stroke="#697B93" stroke-width="2" width="218" x="742" y="132"></rect><text fill="#bfe6ff" text-anchor="middle" x="851" y="172">4 · 6th Lens</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="851" y="194">blind spot</text> <rect fill="#1a1230" height="92" rx="11" stroke="#a855f7" stroke-width="2" width="218" x="40" y="248"></rect><text fill="#e9d5ff" text-anchor="middle" x="149" y="288">5 · Actionable insight</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="149" y="310">3–6 moves</text> <rect fill="#0e1b26" height="92" rx="11" stroke="#697B93" stroke-width="2" width="218" x="274" y="248"></rect><text fill="#bfe6ff" text-anchor="middle" x="383" y="288">6 · Claim safety</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="383" y="310">assert/qualify/avoid</text> <rect fill="#1a1230" height="92" rx="11" stroke="#a855f7" stroke-width="2" width="218" x="508" y="248"></rect><text fill="#e9d5ff" text-anchor="middle" x="617" y="288">7 · Boundary</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="617" y="310">the key question</text> <rect fill="#0e1b26" height="92" rx="11" stroke="#697B93" stroke-width="2" width="218" x="742" y="248"></rect><text fill="#bfe6ff" text-anchor="middle" x="851" y="288">8 · References</text><text fill="#9ca3af" font-size="11" font-weight="400" text-anchor="middle" x="851" y="310">status tag</text> </g> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="500" y="366">top-down reading: from the 60-second overview to the verified source</text> </svg> </div> <p class="text-xs text-neutral-500 mb-6">The purple boxes are the sections of <em>synthesis</em> (the panel author’s interpretation); the cyan boxes come directly from the lenses’ evidence. The verification banner is at the top because it’s the first trust signal you check.</p> <p class="text-neutral-300 mb-6 leading-relaxed">The first section is the <strong class="text-purple-400">60-second summary</strong>. It's written for decision-makers: no sensational headlines, no technical dump. The golden rule about order matters here—it <strong class="text-neutral-100">starts with the established fact</strong> (what practically all the lenses confirm) and only then presents <strong class="text-neutral-100">the disputed interpretation</strong> (where they disagree).</p> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🧭</span> The order the summary follows</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">1.</span><span><strong class="text-neutral-100">Established fact</strong> — the firm ground. Example: “X adoption did in fact grow; that’s not in dispute.”</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">2.</span><span><strong class="text-neutral-100">Contested interpretation</strong> — what’s still disputed. Example: “whether this growth translates into returns is exactly where the economist and the skeptic disagree.”</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">3.</span><span><strong class="text-neutral-100">Implication for the reader</strong> — one sentence explaining what this changes for the person making the decision.</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> New here? — “decision-maker level”</h3> <p class="text-neutral-300 text-sm">Means writing for someone who will <strong>act</strong> based on the text and doesn’t have 40 minutes for the full report. That’s why the summary gives the verdict with the main nuance already built in — without promising more certainty than the evidence supports.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-2" id="topico-2"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🏅 5 findings ranked by reliability</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t2-p1">The heart of the report is <strong class="text-purple-400">five findings</strong> — the most important things known about the topic right now. They are ordered <strong class="text-neutral-100">by reliability, from strongest to weakest</strong>, not by discovery order or by which lens spoke. Each finding carries a <strong class="text-neutral-100">score from 1 to 10</strong> and two sets of chips: <em>Powered by</em> e <em>Challenged by</em>, citing the lenses.</p> <div class="bg-dark-900 rounded-xl border border-dark-600 p-5 mb-6"> <div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">finding #1 (structure)</span><span class="text-xs text-neutral-500">illustrative</span></div> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-purple-400">Achado 1</span>  ·  confiabilidade <span class="text-purple-400">9/10</span>
+"A adoção cresceu — isso é fato medido em dados oficiais."
   <span class="text-neutral-500">Apoiado por:</span> acadêmico · economista · prático
   <span class="text-neutral-500">Desafiado por:</span> —
 
 <span class="text-purple-400">Achado 4</span>  ·  confiabilidade <span class="text-purple-400">4/10</span>
 "O retorno financeiro já se justifica hoje."
   <span class="text-neutral-500">Apoiado por:</span> economista (1 pesquisa comissionada)
-  <span class="text-neutral-500">Desafiado por:</span> cético · historiador</pre>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Notice: the well-supported finding (official data, several lenses in favor) stays at the top with a high score; the one that depends on a single commissioned survey and has strong opponents moves down and gets a low score. The score <strong class="text-neutral-100">isn’t a guess</strong> — it comes from the source quality, defined during the Phase 4 review.</p>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> The hierarchy that determines the score</h3>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li><strong>More reliable:</strong> peer-reviewed causal evidence.</li>
-<li>Official / financial / regulatory data.</li>
-<li>Commissioned single research.</li>
-<li>Analogy (including a historical parallel).</li>
-<li><strong>Less reliable:</strong> unreviewed preprint.</li>
-</ul>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Honest ranking</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>More solid at the top, with a well-justified high score</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Chips show WHO supports and WHO challenges</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>A weak finding appears—but with a low score and a caveat</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Misleading ranking</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Rank by what’s most exciting, not most likely</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Give a preprint a high rating just because it confirms the thesis</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Hide the opposition so the finding looks like a consensus</span></li>
-</ul>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-3" id="topico-3">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">🔗 Hidden connection</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t3-p1">A <strong class="text-purple-400">hidden connection</strong> is the non-obvious link that <strong class="text-neutral-100">no single lens can see</strong> — it only appears when you cross-reference two or more. That’s where STORM pays the cost of running five perspectives: a single lens didn’t have both threads to tie together.</p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold mb-3">How the link emerges (example)</h3>
-<p class="text-neutral-300 text-sm">O <strong>economist</strong> notes that funding for the field comes from a few investors. The <strong>academic</strong> notes that the most cited studies came from those same labs. Taken separately, they’re two lukewarm facts. Cross-referenced, they reveal the connection: <em>"the optimistic evidence and the optimistic money have the same source"</em> — something that changes how you read everything else.</p>
-</div>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">A</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Each lens delivers a thread</h4><p class="text-neutral-300 text-sm">Facts that, on their own, seem secondary in each specialist’s briefing.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">B</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">The contradiction map ties together</h4><p class="text-neutral-300 text-sm">In Phase 2, when you compare the lenses side by side, the intersection emerges — it’s the raw material for this section.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">C</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Turns into a sentence that reframes the topic</h4><p class="text-neutral-300 text-sm">The hidden connection is often the most “shareable” insight in the entire report.</p></div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Reading tip</h3>
-<p class="text-neutral-300 text-sm">If a connection can be stated by just one lens, it <strong>isn’t</strong> a hidden connection—it’s just a finding. The test is simple: "which pair of lenses did I need to bring together to reach this?"</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-4" id="topico-4">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">🕳️ Key assumption / the missing 6th lens</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t4-p1">This section is the report’s honesty check. It names <strong class="text-purple-400">what NONE of the five lenses addressed</strong> — the panel’s blind spot—and frames it as a <strong class="text-neutral-100">missing sixth lens</strong>: the perspective that, if it were at the table, could change the conclusions.</p>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🧩</span> Why this stays in the report</h3>
-<p class="text-neutral-300 mb-3">The five lenses are <strong class="text-neutral-100">chosen by the author</strong> of the panel. As good as they are, they share a gap. Stating that gap is what keeps the reader from confusing "broad coverage" with "complete coverage."</p>
-<p class="text-neutral-300 text-sm">The missing 6th lens feeds directly into the <em>boundary question</em> (section 7): that’s where the question that could change everything usually comes from.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ A well-named blind spot</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Say which angle was missing (e.g., the end user, the regulator)</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Explains what this angle would likely reveal</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Connects to the conclusion it could undermine</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ An empty placeholder</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"More research is needed" — says nothing</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Repeat a lens that was already on the panel</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Omit the section and pretend the panel saw everything</span></li>
-</ul>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-5" id="topico-5">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">🎯 Actionable insight</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t5-p1">Here, the report stops describing and starts to <strong class="text-purple-400">recommend</strong>: 3 to 6 specific moves to <strong class="text-neutral-100">the target reader defined in Phase 0</strong>. This isn't generic speaking advice—it's “do this, in your role, because of finding X.”</p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold mb-3">Example — reader = owner of a small agency</h3>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">→</span><span>Run a paid 30-day pilot before signing an annual contract (finding 4 is fragile).</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">→</span><span>Ask the provider for the source of the ROI figure — it’s probably commissioned research.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">→</span><span>Set aside budget for the blind spot (end-user support) that the panel didn’t cover.</span></li>
-</ul>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Truly actionable</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Verb in the command + who it applies to</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Tied to a specific finding in the report</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Something you can do this week, not "someday"</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Abstract advice</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Keep an eye on trends"</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Carefully assess the risks"</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>The same advice would work for any reader</span></li>
-</ul>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-6" id="topico-6">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">🛟 Claim safety, boundary, and references</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t6-p1">The last three sections wrap up the briefing by turning the research into something you can <strong class="text-neutral-100">use it without getting burned</strong>: the claims safety guide, the boundary question, and the references with status tags.</p>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-<div class="bg-purple-900/20 rounded-lg p-4 border border-purple-500/30"><div class="text-purple-400 font-semibold mb-1">✅ You can claim</div><p class="text-xs text-neutral-400">What strong evidence supports without qualification.</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-neutral-100 font-semibold mb-1">⚠️ Caveat</div><p class="text-xs text-neutral-400">True with a qualification: "according to a commissioned survey…".</p></div>
-<div class="bg-red-900/20 rounded-lg p-4 border border-red-500/30"><div class="text-red-400 font-semibold mb-1">⛔ Avoid</div><p class="text-xs text-neutral-400">What didn’t pass verification—don’t repeat it as fact.</p></div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold mb-3">🚩 The boundary question</h3>
-<p class="text-neutral-300 text-sm">This is the only empirical question that, if answered, <strong>would change the conclusions</strong>. It comes directly from the biggest conflict in the contradictions map and the missing 6th lens. E.g., <em>"Is there any independent study, outside funded labs, measuring ROI over 12 months?"</em></p>
-</div>
-<div class="bg-dark-900 rounded-xl border border-dark-600 p-5 mb-6">
-<div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">references (with status tag)</span><span class="text-xs text-neutral-500">illustrative</span></div>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-purple-400">[CONFIRMADO]</span>    Autor et al. (2024) · periódico revisado · URL
+  <span class="text-neutral-500">Desafiado por:</span> cético · historiador</pre> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Notice: the well-supported finding (official data, several lenses in favor) stays at the top with a high score; the one that depends on a single commissioned survey and has strong opponents moves down and gets a low score. The score <strong class="text-neutral-100">isn’t a guess</strong> — it comes from the source quality, defined during the Phase 4 review.</p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> The hierarchy that determines the score</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li><strong>More reliable:</strong> peer-reviewed causal evidence.</li> <li>Official / financial / regulatory data.</li> <li>Commissioned single research.</li> <li>Analogy (including a historical parallel).</li> <li><strong>Less reliable:</strong> unreviewed preprint.</li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Honest ranking</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>More solid at the top, with a well-justified high score</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Chips show WHO supports and WHO challenges</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>A weak finding appears—but with a low score and a caveat</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Misleading ranking</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Rank by what’s most exciting, not most likely</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Give a preprint a high rating just because it confirms the thesis</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Hide the opposition so the finding looks like a consensus</span></li> </ul> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-3" id="topico-3"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🔗 Hidden connection</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t3-p1">A <strong class="text-purple-400">hidden connection</strong> is the non-obvious link that <strong class="text-neutral-100">no single lens can see</strong> — it only appears when you cross-reference two or more. That’s where STORM pays the cost of running five perspectives: a single lens didn’t have both threads to tie together.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3">How the link emerges (example)</h3> <p class="text-neutral-300 text-sm">O <strong>economist</strong> notes that funding for the field comes from a few investors. The <strong>academic</strong> notes that the most cited studies came from those same labs. Taken separately, they’re two lukewarm facts. Cross-referenced, they reveal the connection: <em>"the optimistic evidence and the optimistic money have the same source"</em> — something that changes how you read everything else.</p> </div> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">A</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Each lens delivers a thread</h4><p class="text-neutral-300 text-sm">Facts that, on their own, seem secondary in each specialist’s briefing.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">B</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">The contradiction map ties together</h4><p class="text-neutral-300 text-sm">In Phase 2, when you compare the lenses side by side, the intersection emerges — it’s the raw material for this section.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">C</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Turns into a sentence that reframes the topic</h4><p class="text-neutral-300 text-sm">The hidden connection is often the most “shareable” insight in the entire report.</p></div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Reading tip</h3> <p class="text-neutral-300 text-sm">If a connection can be stated by just one lens, it <strong>isn’t</strong> a hidden connection—it’s just a finding. The test is simple: "which pair of lenses did I need to bring together to reach this?"</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-4" id="topico-4"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🕳️ Key assumption / the missing 6th lens</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t4-p1">This section is the report’s honesty check. It names <strong class="text-purple-400">what NONE of the five lenses addressed</strong> — the panel’s blind spot—and frames it as a <strong class="text-neutral-100">missing sixth lens</strong>: the perspective that, if it were at the table, could change the conclusions.</p> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🧩</span> Why this stays in the report</h3> <p class="text-neutral-300 mb-3">The five lenses are <strong class="text-neutral-100">chosen by the author</strong> of the panel. As good as they are, they share a gap. Stating that gap is what keeps the reader from confusing "broad coverage" with "complete coverage."</p> <p class="text-neutral-300 text-sm">The missing 6th lens feeds directly into the <em>boundary question</em> (section 7): that’s where the question that could change everything usually comes from.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ A well-named blind spot</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Say which angle was missing (e.g., the end user, the regulator)</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Explains what this angle would likely reveal</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Connects to the conclusion it could undermine</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ An empty placeholder</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"More research is needed" — says nothing</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Repeat a lens that was already on the panel</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Omit the section and pretend the panel saw everything</span></li> </ul> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-5" id="topico-5"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🎯 Actionable insight</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t5-p1">Here, the report stops describing and starts to <strong class="text-purple-400">recommend</strong>: 3 to 6 specific moves to <strong class="text-neutral-100">the target reader defined in Phase 0</strong>. This isn't generic speaking advice—it's “do this, in your role, because of finding X.”</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3">Example — reader = owner of a small agency</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">→</span><span>Run a paid 30-day pilot before signing an annual contract (finding 4 is fragile).</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">→</span><span>Ask the provider for the source of the ROI figure — it’s probably commissioned research.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">→</span><span>Set aside budget for the blind spot (end-user support) that the panel didn’t cover.</span></li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Truly actionable</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Verb in the command + who it applies to</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Tied to a specific finding in the report</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Something you can do this week, not "someday"</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Abstract advice</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Keep an eye on trends"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Carefully assess the risks"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>The same advice would work for any reader</span></li> </ul> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-6" id="topico-6"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🛟 Claim safety, boundary, and references</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t6-p1">The last three sections wrap up the briefing by turning the research into something you can <strong class="text-neutral-100">use it without getting burned</strong>: the claims safety guide, the boundary question, and the references with status tags.</p> <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6"> <div class="bg-purple-900/20 rounded-lg p-4 border border-purple-500/30"><div class="text-purple-400 font-semibold mb-1">✅ You can claim</div><p class="text-xs text-neutral-400">What strong evidence supports without qualification.</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-neutral-100 font-semibold mb-1">⚠️ Caveat</div><p class="text-xs text-neutral-400">True with a qualification: "according to a commissioned survey…".</p></div> <div class="bg-red-900/20 rounded-lg p-4 border border-red-500/30"><div class="text-red-400 font-semibold mb-1">⛔ Avoid</div><p class="text-xs text-neutral-400">What didn’t pass verification—don’t repeat it as fact.</p></div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3">🚩 The boundary question</h3> <p class="text-neutral-300 text-sm">This is the only empirical question that, if answered, <strong>would change the conclusions</strong>. It comes directly from the biggest conflict in the contradictions map and the missing 6th lens. E.g., <em>"Is there any independent study, outside funded labs, measuring ROI over 12 months?"</em></p> </div> <div class="bg-dark-900 rounded-xl border border-dark-600 p-5 mb-6"> <div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">references (with status tag)</span><span class="text-xs text-neutral-500">illustrative</span></div> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-purple-400">[CONFIRMADO]</span>    Autor et al. (2024) · periódico revisado · URL
 <span class="text-purple-400">[PARCIAL]</span>       Relatório de mercado · número difere · URL
-<span class="text-purple-400">[REBAIXADO]</span>     Preprint nêo revisado · movido p/ sinal contestado
-<span class="text-purple-400">[NêO VERIF.]</span>    Fonte secundária · primária nêo localizada</pre>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> New here? — “status tag”</h3>
-<p class="text-neutral-300 text-sm">Each reference gets a label assigned during Phase 4 verification (you'll explore this further in Module 3.2). At a glance, it tells you how well that citation held up against the primary source — <strong>CONFIRMED</strong> a <strong>FALSE</strong>.</p>
-</div>
-<!-- CHECAGEM LEVE -->
-<div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-3-1#q1">
-<p class="font-medium mb-4">Self-recovery (optional): by what criterion are the report's 5 findings ordered?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">In the order the lenses finished their research</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">By reliability — evidence quality, from strongest to weakest</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">Start with the most surprising or exciting finding</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Module summary</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">The briefing has a fixed structure</strong><span class="text-neutral-400"> — eight sections in the same order, from the 60-second summary to the references.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">The 5 findings are ranked by reliability</strong><span class="text-neutral-400"> — score from 1–10 and “supports/challenges” chips, not based on what’s exciting.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Hidden connection and the 6th lens are the value of multiple perspectives</strong><span class="text-neutral-400"> — a link between lenses and the declared blind spot.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">The final sections protect you</strong><span class="text-neutral-400"> — claim safety, boundary question, and references with status tags.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-purple-400 mb-2">Next module:</h3><p class="text-neutral-300">3.2 — The Verification System</p></div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to Track</a>
-<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-2.html">Next Module →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>STORM Research · ARCKHÉ Course · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p></div>
-</footer>
-<script>
-    (function () {
+<span class="text-purple-400">[REBAIXADO]</span>     Preprint não revisado · movido p/ sinal contestado
+<span class="text-purple-400">[Não VERIF.]</span>    Fonte secundária · primária não localizada</pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> New here? — “status tag”</h3> <p class="text-neutral-300 text-sm">Each reference gets a label assigned during Phase 4 verification (you'll explore this further in Module 3.2). At a glance, it tells you how well that citation held up against the primary source — <strong>CONFIRMED</strong> a <strong>FALSE</strong>.</p> </div> <div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-arckhé-check="modulo-3-1#q1"> <p class="font-medium mb-4">Self-recovery (optional): by what criterion are the report's 5 findings ordered?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">In the order the lenses finished their research</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">By reliability — evidence quality, from strongest to weakest</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">Start with the most surprising or exciting finding</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Module summary</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">The briefing has a fixed structure</strong><span class="text-neutral-400"> — eight sections in the same order, from the 60-second summary to the references.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">The 5 findings are ranked by reliability</strong><span class="text-neutral-400"> — score from 1–10 and “supports/challenges” chips, not based on what’s exciting.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Hidden connection and the 6th lens are the value of multiple perspectives</strong><span class="text-neutral-400"> — a link between lenses and the declared blind spot.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">The final sections protect you</strong><span class="text-neutral-400"> — claim safety, boundary question, and references with status tags.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-purple-400 mb-2">Next module:</h3><p class="text-neutral-300">3.2 — The Verification System</p></div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to Track</a> <a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-2.html">Next Module →</a> </div> </div> </section> </main> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>STORM Research · ARCKHÉ Course · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></p></div> </footer> <script> (function () {
       const themeToggle = document.getElementById('theme-toggle');
       const darkIcon = document.getElementById('theme-toggle-dark-icon');
       const lightIcon = document.getElementById('theme-toggle-light-icon');
@@ -555,23 +100,16 @@
         sync(); if (window.ARCKHÉ && ARCKHÉ.applyPrefs) try { ARCKHÉ.applyPrefs(); } catch(e){}
       });
     })();
-    function openModal(){} function closeModal(){}
-  </script>
-<script src="../../../assets/learn.js"></script>
-<script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') window.ARCKHÉ.init();
+    function openModal(){} function closeModal(){} </script> <script src="../../../assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') window.ARCKHÉ.init();
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ARCKHÉ && ARCKHÉ.registerCheck) {
         ARCKHÉ.registerCheck('modulo-3-1#q1', {
           answer: 1,
           explain: {
-            0: 'A ordem de término das lentes nêo importa — todas rodam em paralelo e nenhuma tem prioridade por ser mais rápida.',
+            0: 'A ordem de término das lentes não importa — todas rodam em paralelo e nenhuma tem prioridade por ser mais rápida.',
             1: 'Exato: os achados descem do mais sólido ao mais frágil, com nota 1–10 vinda da qualidade da fonte (hierarquia de evidência).',
-            2: 'Empolgante nêo é o critério — um achado surpreendente porém frágil fica embaixo, com nota baixa e ressalva.'
+            2: 'Empolgante não é o critério — um achado surpreendente porém frágil fica embaixo, com nota baixa e ressalva.'
           }
         });
       }
-    });
-  </script>
-</body>
-</html>
+    }); </script> </body> </html> 

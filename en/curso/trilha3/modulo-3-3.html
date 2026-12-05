@@ -1,13 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="storm-research" name="ARCKHÉ-course"/>
-<meta content="Module 3.3 — Customize and extend STORM: add a 6th lens using the exact prompt template, target the reader, safely edit the template, choose a model for each subagent, and apply the principles to other workflows." name="description"/>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="storm-research" name="ARCKHÉ-course"> <meta content="Module 3.3 — Customize and extend STORM: add a 6th lens using the exact prompt template, target the reader, safely edit the template, choose a model for each subagent, and apply the principles to other workflows." name="description"> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -33,17 +55,7 @@
       var a = ACC[p.accent] || ACC.emerald;
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%'); s.setProperty('--accent', 'hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; } catch(e){} }
-  })();
-  </script>
-<title>Module 3.3 · Customize and extend | STORM Research</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../../../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <title>Module 3.3 · Customize and extend | STORM Research</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="../../../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "storm-research",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -64,242 +76,7 @@
         { "id": "3-4", "title": "3.4 Boas praticas e armadilhas", "topics": 6, "href": "curso/trilha3/modulo-3-4.html" }
       ]}
     ]
-  }
-  </script>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    [data-ARCKHÉ-topic], [id^="topico-"] { scroll-margin-top: 5rem; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
-    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-storm-research/curso/trilha3/modulo-3-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-storm-research/en/curso/trilha3/modulo-3-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-storm-research/es/curso/trilha3/modulo-3-3.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-3-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha3/modulo-3-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:text-purple-400 focus:rounded-lg" href="#conteudo">Skip to content</a>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🌩️</span><span class="font-bold text-lg hidden sm:inline">STORM Research</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">Practice</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Advanced</span>
-</a>
-<button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-ARCKHÉ-journey-open="" type="button">
-<span aria-hidden="true">◷</span><span>My journey</span>
-<span aria-hidden="true" class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
-</button>
-<div class="relative">
-<button aria-expanded="false" aria-haspopup="true" class="ARCKHÉ-appearance-trigger" data-ARCKHÉ-appearance-toggle="#appearance-pop" title="Appearance and reading" type="button">
-<span aria-hidden="true">◑</span><span class="hidden sm:inline text-sm">Appearance</span>
-</button>
-<div class="ARCKHÉ-appearance-pop" data-ARCKHÉ-appearance="" data-open="false" id="appearance-pop" style="right:0;">
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Topic</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Dark</button><button data-ARCKHÉ-set-theme="claro" type="button">Clear</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button><button data-ARCKHÉ-set-theme="contraste" type="button">High contrast</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Source</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">System</button><button data-ARCKHÉ-set-font="leitura" type="button">Reading</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Size</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Line spacing</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-leading="1.45" type="button">Compact</button><button data-ARCKHÉ-set-leading="1.7" type="button">Comfortable</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Accent</span><div class="ARCKHÉ-accent-grid">
-<button data-accent="emerald" data-ARCKHÉ-set-accent="emerald" title="Emerald" type="button"></button><button data-accent="blue" data-ARCKHÉ-set-accent="blue" title="Blue" type="button"></button><button data-accent="purple" data-ARCKHÉ-set-accent="purple" title="Purple" type="button"></button><button data-accent="amber" data-ARCKHÉ-set-accent="amber" title="Amber" type="button"></button><button data-accent="teal" data-ARCKHÉ-set-accent="teal" title="Teal" type="button"></button><button data-accent="rose" data-ARCKHÉ-set-accent="rose" title="Rose" type="button"></button>
-</div></div>
-</div>
-</div>
-<button aria-label="Toggle light/dark" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle" title="Toggle light/dark">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav aria-label="Navigation track" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-purple-400" href="../../index.html">Start</a><span>/</span>
-<a class="hover:text-purple-400" href="index.html">Track 3</a><span>/</span>
-<span class="text-purple-400">Module 3.3</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MODULE 3.3</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🧩 Customize and extend</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">The skill is just a text file—so it's yours to edit. Here you can add a 6th lens following the exact structure of the original prompts, tailor every report to your role, safely edit the template, choose a model for each subagent, and carry the two STORM principles into other workflows.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~45</div><div class="text-xs text-neutral-400">Minutes</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Advanced</div><div class="text-xs text-neutral-400">Level</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Practical</div><div class="text-xs text-neutral-400">Type</div></div>
-</div>
-<div class="mt-6 max-w-md"><div aria-label="Module 3.3 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-ARCKHÉ-meter="modulo:3-3" role="progressbar">
-<div class="ARCKHÉ-meter-label flex items-center justify-between mb-2"><strong class="text-sm">Module progress</strong><span class="ARCKHÉ-meter-pct text-purple-400 font-bold">0%</span></div>
-<div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div><span class="ARCKHÉ-meter-count text-xs text-neutral-400">0 of 6 topics read</span>
-</div></div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10">
-<!-- TOC -->
-<nav aria-label="Page index" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p>
-<ul class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-1">1. Add a 6th lens</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-2">2. Target the reader</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-3">3. Edit the Template</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-4">4. Subagent Model</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-5">5. Use with Codex/others</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-6">6. STORM principles going forward</a></li>
-</ul>
-</nav>
-<main class="ARCKHÉ-prose min-w-0" id="conteudo">
-<!-- TÓPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-1" id="topico-1">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">➕ Add a 6th lens</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t1-p1">The five lenses are a <strong class="text-neutral-100">a solid pattern, not a law</strong>. Phase 1 of the <code class="font-mono text-purple-400">SKILL.md</code> has five exact prompts; adding a sixth means copying this template and changing the role. The method itself already names “the missing 6th lens” as the report’s blind spot—here, you turn it into a real lens that researches and responds like the others.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed">The image treats this as an equation: the five standard lenses, plus a new one that follows the same contract, add up to a report with one fewer blind spot.</p>
-<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="Visual equation: the five standard lenses plus a sixth lens you add make up a report with fewer blind spots" class="w-full h-auto" role="img" viewbox="0 0 1000 300">
-<defs>
-<lineargradient id="m33-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
-<filter height="180%" id="m33-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="2"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m33-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.1" r="1.3"></circle></pattern>
-</defs>
-<rect fill="url(#m33-grid)" height="300" width="1000" x="0" y="0"></rect>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle" x="500" y="28">The sixth-lens equation</text>
-<!-- A: as 5 lentes padrêo -->
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="160" y="68">the 5 default lenses</text>
-<rect fill="#1a1230" height="160" rx="14" stroke="url(#m33-grad)" stroke-width="2" width="240" x="40" y="80"></rect>
-<g font-family="Inter,sans-serif" font-size="11">
-<rect fill="#0e1b26" height="20" rx="6" stroke="#697B93" stroke-width="1.4" width="204" x="58" y="94"></rect><text fill="#bfe6ff" text-anchor="middle" x="160" y="108">practical</text>
-<rect fill="#0e1b26" height="20" rx="6" stroke="#697B93" stroke-width="1.4" width="204" x="58" y="120"></rect><text fill="#bfe6ff" text-anchor="middle" x="160" y="134">academic</text>
-<rect fill="#0e1b26" height="20" rx="6" stroke="#697B93" stroke-width="1.4" width="204" x="58" y="146"></rect><text fill="#bfe6ff" text-anchor="middle" x="160" y="160">skeptical</text>
-<rect fill="#0e1b26" height="20" rx="6" stroke="#697B93" stroke-width="1.4" width="204" x="58" y="172"></rect><text fill="#bfe6ff" text-anchor="middle" x="160" y="186">economist</text>
-<rect fill="#0e1b26" height="20" rx="6" stroke="#697B93" stroke-width="1.4" width="204" x="58" y="198"></rect><text fill="#bfe6ff" text-anchor="middle" x="160" y="212">historian</text>
-</g>
-<!-- + -->
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="42" font-weight="700" text-anchor="middle" x="305" y="172">+</text>
-<!-- B: a 6ª lente nova, destacada -->
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="435" y="68">you add</text>
-<g filter="url(#m33-glow)"><rect fill="#1a1230" height="84" rx="14" stroke="url(#m33-grad)" stroke-width="2.6" width="210" x="330" y="118"></rect></g>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="435" y="152">6th lens</text>
-<text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="435" y="176">same template, new angle</text>
-<!-- = -->
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="42" font-weight="700" text-anchor="middle" x="572" y="172">=</text>
-<!-- C: relatório mais completo -->
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="780" y="68">result</text>
-<g filter="url(#m33-glow)"><rect fill="#1a1230" height="160" rx="16" stroke="url(#m33-grad)" stroke-width="2.6" width="360" x="600" y="80"></rect></g>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="780" y="150">report</text>
-<text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="13" text-anchor="middle" x="780" y="180">with fewer blind spots</text>
-</svg>
-</div>
-<p class="text-xs text-neutral-500 mb-6">Each lens is an angle. The 6th lens you add follows the SAME contract as the others (the three required outputs) — so the contradiction map and synthesis can fit it in without breaking. One more deliberate angle = one fewer gap.</p>
-<div class="bg-purple-500/10 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🧷</span> The contract you MUST NOT break</h3>
-<p class="text-neutral-300 text-sm mb-3">Every STORM lens returns exactly three things. Phase 2 (contradiction map) and Phase 3 (synthesis) read those three pieces. If your new lens doesn’t provide all three in the same format, the synthesis can’t cross-reference it with the others.</p>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">1.</span><span><strong>CENTRAL POSITION</strong> in 2 sentences.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">2.</span><span><strong>STRONGEST EVIDENCE</strong>: 3 to 5 bullets, each with a named data point/case/source + URL.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">3.</span><span><strong>THE ONE THING</strong> that only this lens would say.</span></li>
-</ul>
-</div>
-<!-- COPY-RUN -->
-<div class="bg-dark-800 rounded-xl border border-purple-500/30 overflow-hidden mb-6">
-<div class="px-6 pt-5 pb-3 border-b border-dark-600">
-<span class="inline-block px-2 py-0.5 bg-purple-500/20 text-purple-400 text-[11px] font-bold rounded mb-2">COPY · PASTE · RUN</span>
-<h3 class="text-lg font-semibold">Patch: add the “THE AI BEGINNER” lens</h3>
-<p class="text-neutral-400 text-sm mt-1"><strong class="text-neutral-300">Objective:</strong> paste a 6th section into Phase 1 of the <code class="font-mono">SKILL.md</code>, following the exact template of the existing lenses — and launch 6 subagents instead of 5.</p>
-</div>
-<div class="bg-dark-900 px-6 py-5">
-<div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">SKILL.md → Phase 1 → paste after lens 5 (THE HISTORIAN)</span><span class="text-xs text-neutral-500">copyable block</span></div>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap"><span class="text-purple-400">### 6. O INICIANTE EM IA</span>
+  } </script> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}[data-ARCKHÉ-topic],[id^=topico-]{scroll-margin-top:5rem}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-storm-research/curso/trilha3/modulo-3-3.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-storm-research/en/curso/trilha3/modulo-3-3.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-storm-research/es/curso/trilha3/modulo-3-3.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-3-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">EN</a><a href="../../../es/curso/trilha3/modulo-3-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:text-purple-400 focus:rounded-lg" href="#conteudo">Skip to content</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🌩️</span><span class="font-bold text-lg hidden sm:inline">STORM Research</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Practice</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Advanced</span> </a> <button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-arckhé-journey-open="" type="button"> <span aria-hidden="true">◷</span><span>My journey</span> <span aria-hidden="true" class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge=""></span> </button> <div class="relative"> <button aria-expanded="false" aria-haspopup="true" class="ARCKHÉ-appearance-trigger" data-arckhé-appearance-toggle="#appearance-pop" title="Appearance and reading" type="button"> <span aria-hidden="true">◑</span><span class="hidden sm:inline text-sm">Appearance</span> </button> <div class="ARCKHÉ-appearance-pop" data-arckhé-appearance="" data-open="false" id="appearance-pop" style="right:0"> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Topic</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-theme="ARCKHÉ-dark" type="button">Dark</button><button data-arckhé-set-theme="claro" type="button">Clear</button><button data-arckhé-set-theme="sepia" type="button">Sepia</button><button data-arckhé-set-theme="contraste" type="button">High contrast</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Source</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-font="inter" type="button">Inter</button><button data-arckhé-set-font="system" type="button">System</button><button data-arckhé-set-font="leitura" type="button">Reading</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Size</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-fontscale="100" type="button">A</button><button data-arckhé-set-fontscale="112" type="button">A+</button><button data-arckhé-set-fontscale="125" type="button">A++</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Line spacing</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-leading="1.45" type="button">Compact</button><button data-arckhé-set-leading="1.7" type="button">Comfortable</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Accent</span><div class="ARCKHÉ-accent-grid"> <button data-accent="emerald" data-arckhé-set-accent="emerald" title="Emerald" type="button"></button><button data-accent="blue" data-arckhé-set-accent="blue" title="Blue" type="button"></button><button data-accent="purple" data-arckhé-set-accent="purple" title="Purple" type="button"></button><button data-accent="amber" data-arckhé-set-accent="amber" title="Amber" type="button"></button><button data-accent="teal" data-arckhé-set-accent="teal" title="Teal" type="button"></button><button data-accent="rose" data-arckhé-set-accent="rose" title="Rose" type="button"></button> </div></div> </div> </div> <button aria-label="Toggle light/dark" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle" title="Toggle light/dark"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Navigation track" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-purple-400" href="../../index.html">Start</a><span>/</span> <a class="hover:text-purple-400" href="index.html">Track 3</a><span>/</span> <span class="text-purple-400">Module 3.3</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MODULE 3.3</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧩 Customize and extend</h1> <p class="text-lg text-neutral-400 max-w-3xl">The skill is just a text file—so it's yours to edit. Here you can add a 6th lens following the exact structure of the original prompts, tailor every report to your role, safely edit the template, choose a model for each subagent, and carry the two STORM principles into other workflows.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~45</div><div class="text-xs text-neutral-400">Minutes</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Advanced</div><div class="text-xs text-neutral-400">Level</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Practical</div><div class="text-xs text-neutral-400">Type</div></div> </div> <div class="mt-6 max-w-md"><div aria-label="Module 3.3 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-arckhé-meter="modulo:3-3" role="progressbar"> <div class="ARCKHÉ-meter-label flex items-center justify-between mb-2"><strong class="text-sm">Module progress</strong><span class="ARCKHÉ-meter-pct text-purple-400 font-bold">0%</span></div> <div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div><span class="ARCKHÉ-meter-count text-xs text-neutral-400">0 of 6 topics read</span> </div></div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10"> <nav aria-label="Page index" class="hidden lg:block sticky top-24 self-start" data-arckhé-toc=""> <p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p> <ul class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-1">1. Add a 6th lens</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-2">2. Target the reader</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-3">3. Edit the Template</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-4">4. Subagent Model</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-5">5. Use with Codex/others</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400 transition-colors" href="#topico-6">6. STORM principles going forward</a></li> </ul> </nav> <main class="ARCKHÉ-prose min-w-0" id="conteudo"> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-1" id="topico-1"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">➕ Add a 6th lens</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t1-p1">The five lenses are a <strong class="text-neutral-100">a solid pattern, not a law</strong>. Phase 1 of the <code class="font-mono text-purple-400">SKILL.md</code> has five exact prompts; adding a sixth means copying this template and changing the role. The method itself already names “the missing 6th lens” as the report’s blind spot—here, you turn it into a real lens that researches and responds like the others.</p> <p class="text-neutral-300 mb-6 leading-relaxed">The image treats this as an equation: the five standard lenses, plus a new one that follows the same contract, add up to a report with one fewer blind spot.</p> <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="Visual equation: the five standard lenses plus a sixth lens you add make up a report with fewer blind spots" class="w-full h-auto" role="img" viewbox="0 0 1000 300"> <defs> <lineargradient id="m33-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient> <filter height="180%" id="m33-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="2"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m33-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.1" r="1.3"></circle></pattern> </defs> <rect fill="url(#m33-grid)" height="300" width="1000" x="0" y="0"></rect> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle" x="500" y="28">The sixth-lens equation</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="160" y="68">the 5 default lenses</text> <rect fill="#1a1230" height="160" rx="14" stroke="url(#m33-grad)" stroke-width="2" width="240" x="40" y="80"></rect> <g font-family="Inter,sans-serif" font-size="11"> <rect fill="#0e1b26" height="20" rx="6" stroke="#697B93" stroke-width="1.4" width="204" x="58" y="94"></rect><text fill="#bfe6ff" text-anchor="middle" x="160" y="108">practical</text> <rect fill="#0e1b26" height="20" rx="6" stroke="#697B93" stroke-width="1.4" width="204" x="58" y="120"></rect><text fill="#bfe6ff" text-anchor="middle" x="160" y="134">academic</text> <rect fill="#0e1b26" height="20" rx="6" stroke="#697B93" stroke-width="1.4" width="204" x="58" y="146"></rect><text fill="#bfe6ff" text-anchor="middle" x="160" y="160">skeptical</text> <rect fill="#0e1b26" height="20" rx="6" stroke="#697B93" stroke-width="1.4" width="204" x="58" y="172"></rect><text fill="#bfe6ff" text-anchor="middle" x="160" y="186">economist</text> <rect fill="#0e1b26" height="20" rx="6" stroke="#697B93" stroke-width="1.4" width="204" x="58" y="198"></rect><text fill="#bfe6ff" text-anchor="middle" x="160" y="212">historian</text> </g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="42" font-weight="700" text-anchor="middle" x="305" y="172">+</text> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="435" y="68">you add</text> <g filter="url(#m33-glow)"><rect fill="#1a1230" height="84" rx="14" stroke="url(#m33-grad)" stroke-width="2.6" width="210" x="330" y="118"></rect></g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="435" y="152">6th lens</text> <text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="435" y="176">same template, new angle</text> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="42" font-weight="700" text-anchor="middle" x="572" y="172">=</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="780" y="68">result</text> <g filter="url(#m33-glow)"><rect fill="#1a1230" height="160" rx="16" stroke="url(#m33-grad)" stroke-width="2.6" width="360" x="600" y="80"></rect></g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="780" y="150">report</text> <text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="13" text-anchor="middle" x="780" y="180">with fewer blind spots</text> </svg> </div> <p class="text-xs text-neutral-500 mb-6">Each lens is an angle. The 6th lens you add follows the SAME contract as the others (the three required outputs) — so the contradiction map and synthesis can fit it in without breaking. One more deliberate angle = one fewer gap.</p> <div class="bg-purple-500/10 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🧷</span> The contract you MUST NOT break</h3> <p class="text-neutral-300 text-sm mb-3">Every STORM lens returns exactly three things. Phase 2 (contradiction map) and Phase 3 (synthesis) read those three pieces. If your new lens doesn’t provide all three in the same format, the synthesis can’t cross-reference it with the others.</p> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">1.</span><span><strong>CENTRAL POSITION</strong> in 2 sentences.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">2.</span><span><strong>STRONGEST EVIDENCE</strong>: 3 to 5 bullets, each with a named data point/case/source + URL.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">3.</span><span><strong>THE ONE THING</strong> that only this lens would say.</span></li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-purple-500/30 overflow-hidden mb-6"> <div class="px-6 pt-5 pb-3 border-b border-dark-600"> <span class="inline-block px-2 py-0.5 bg-purple-500/20 text-purple-400 text-[11px] font-bold rounded mb-2">COPY · PASTE · RUN</span> <h3 class="text-lg font-semibold">Patch: add the “THE AI BEGINNER” lens</h3> <p class="text-neutral-400 text-sm mt-1"><strong class="text-neutral-300">Objective:</strong> paste a 6th section into Phase 1 of the <code class="font-mono">SKILL.md</code>, following the exact template of the existing lenses — and launch 6 subagents instead of 5.</p> </div> <div class="bg-dark-900 px-6 py-5"> <div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">SKILL.md → Phase 1 → paste after lens 5 (THE HISTORIAN)</span><span class="text-xs text-neutral-500">copyable block</span></div> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap"><span class="text-purple-400">### 6. O INICIANTE EM IA</span>
 
 Você é O INICIANTE EM IA para: {TOPIC} ({TOPIC_FRAME}). Você é <span class="text-purple-400">&lt;quem o relatório precisa proteger — ex.: alguém que nunca implementou isso e vai decidir só com base neste briefing&gt;</span>. Faça pesquisa real na web priorizando guias de primeiros passos, relatos de quem começou agora, perguntas frequentes e os erros mais comuns de iniciantes.
 
@@ -307,264 +84,22 @@ Mostre o que um iniciante PRECISA saber antes de agir e onde ele tropeça: o atr
 
 Retorne EXATAMENTE:
 
-1. POSIÇêO CENTRAL em 2 frases.
+1. POSIÇão CENTRAL em 2 frases.
 2. EVIDÊNCIA MAIS FORTE, com 3 a 5 bullets, cada um com um guia/relato/dado concreto + fonte nomeada + URL.
 3. A ÚNICA COISA que apenas um iniciante diria.
 
-Cite fontes reais com URLs. Menos de 400 palavras.</pre>
-</div>
-<div class="px-6 py-4 bg-purple-900/10 border-t border-dark-600">
-<p class="text-sm text-neutral-300"><strong class="text-purple-400">How to verify:</strong> run the skill on your usual topic. The chat should show <strong class="text-neutral-100">6 subagents</strong> running in parallel (not 5). In the final report, at least one finding must clearly come from this lens (the beginner’s angle). If the synthesis ignores the 6th lens, that’s a sign the contract for the three outputs was broken—check whether the words <code class="font-mono">POSIÇêO CENTRAL</code>, <code class="font-mono">EVIDÊNCIA MAIS FORTE</code> e <code class="font-mono">A ÚNICA COISA</code> are written just like the other lenses.</p>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> Watch the cost (the default guardrail is 5)</h3>
-<p class="text-neutral-300 text-sm">The method recommends <strong>not exceed five lenses</strong> by default—each extra lens is ~1 more agent (and one more verifier in Phase 4). Adding a 6th is a <em>deliberate choice</em>: do this when an angle is truly missing (the beginner, the content creator, the regulator). Changing "THE AI BEGINNER" to "THE CONTENT CREATOR" only requires changing the role and the research prompt—the rest of the template stays the same.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-2" id="topico-2">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">🎯 Target the reader (tailored)</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t2-p1">Phase 0 identifies the <strong class="text-neutral-100">reader’s role</strong> to guide the actionable insight and the claims safety guide. Instead of providing this every time, you can <strong class="text-purple-400">preload your business context</strong> — and every report is already tailored to you.</p>
-<div class="bg-dark-900 rounded-xl border border-dark-600 p-5 mb-6">
-<div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">context you provide once (e.g., the project’s CLAUDE.md)</span><span class="text-xs text-neutral-500">illustrative</span></div>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">Sou <span class="text-purple-400">&lt;seu papel — ex.: head de produto de uma fintech&gt;</span>.
+Cite fontes reais com URLs. Menos de 400 palavras.</pre> </div> <div class="px-6 py-4 bg-purple-900/10 border-t border-dark-600"> <p class="text-sm text-neutral-300"><strong class="text-purple-400">How to verify:</strong> run the skill on your usual topic. The chat should show <strong class="text-neutral-100">6 subagents</strong> running in parallel (not 5). In the final report, at least one finding must clearly come from this lens (the beginner’s angle). If the synthesis ignores the 6th lens, that’s a sign the contract for the three outputs was broken—check whether the words <code class="font-mono">POSIÇão CENTRAL</code>, <code class="font-mono">EVIDÊNCIA MAIS FORTE</code> e <code class="font-mono">A ÚNICA COISA</code> are written just like the other lenses.</p> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> Watch the cost (the default guardrail is 5)</h3> <p class="text-neutral-300 text-sm">The method recommends <strong>not exceed five lenses</strong> by default—each extra lens is ~1 more agent (and one more verifier in Phase 4). Adding a 6th is a <em>deliberate choice</em>: do this when an angle is truly missing (the beginner, the content creator, the regulator). Changing "THE AI BEGINNER" to "THE CONTENT CREATOR" only requires changing the role and the research prompt—the rest of the template stays the same.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-2" id="topico-2"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🎯 Target the reader (tailored)</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t2-p1">Phase 0 identifies the <strong class="text-neutral-100">reader’s role</strong> to guide the actionable insight and the claims safety guide. Instead of providing this every time, you can <strong class="text-purple-400">preload your business context</strong> — and every report is already tailored to you.</p> <div class="bg-dark-900 rounded-xl border border-dark-600 p-5 mb-6"> <div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">context you provide once (e.g., the project’s CLAUDE.md)</span><span class="text-xs text-neutral-500">illustrative</span></div> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">Sou <span class="text-purple-400">&lt;seu papel — ex.: head de produto de uma fintech&gt;</span>.
 Meu negócio: <span class="text-purple-400">&lt;o que você faz e para quem&gt;</span>.
 Em todo Storm Research, o leitor-alvo sou eu nesse papel,
-salvo se eu disser o contrário.</pre>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ No context (generic)</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Actionable insight speaks to an abstract “professional in the field”</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>You need to adapt the recommendations to your situation</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>The same report would work for anyone</span></li>
-</ul>
-</div>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ With context (targeted)</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>3 to 6 specific moves for YOUR role</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>The safety guide covers your actual exposure</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Less rework: ready to apply</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300 text-sm">Context guides <strong>the insight and the safety guide</strong> — doesn’t bias the lenses’ research. Each lens still does real searches, and the skeptic still challenges your premise. You change WHO the report speaks to, not WHAT it considers true.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-3" id="topico-3">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">🎨 Edit the report-template</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t3-p1">O <code class="font-mono text-purple-400">report-template.html</code> is the briefing template. Phase 3 says to <strong class="text-neutral-100">clone it, don’t recreate the CSS</strong>. Safely customize by changing the <em>content</em> and in the <em>labels</em> — without tearing up the visual style, which the method asks you to keep identical.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Feel free to edit</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Rename/translate section labels</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Add a new section (e.g., "Next steps for my team")</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Replace the logo/header with your brand’s</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Adjust the chip help text</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Don't</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Delete/rewrite the template CSS</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Replace it with an entirely different visual style</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Remove the verification banner or status tags</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Remove the references section</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-dark-900 rounded-xl border border-dark-600 p-5 mb-6">
-<div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">safe editing: changes only the label, keeps the structure/CSS</span><span class="text-xs text-neutral-500">illustrative</span></div>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-neutral-500">&lt;!-- antes --&gt;</span>
+salvo se eu disser o contrário.</pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ No context (generic)</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Actionable insight speaks to an abstract “professional in the field”</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>You need to adapt the recommendations to your situation</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>The same report would work for anyone</span></li> </ul> </div> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ With context (targeted)</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>3 to 6 specific moves for YOUR role</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>The safety guide covers your actual exposure</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Less rework: ready to apply</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300 text-sm">Context guides <strong>the insight and the safety guide</strong> — doesn’t bias the lenses’ research. Each lens still does real searches, and the skeptic still challenges your premise. You change WHO the report speaks to, not WHAT it considers true.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-3" id="topico-3"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🎨 Edit the report-template</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t3-p1">O <code class="font-mono text-purple-400">report-template.html</code> is the briefing template. Phase 3 says to <strong class="text-neutral-100">clone it, don’t recreate the CSS</strong>. Safely customize by changing the <em>content</em> and in the <em>labels</em> — without tearing up the visual style, which the method asks you to keep identical.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Feel free to edit</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Rename/translate section labels</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Add a new section (e.g., "Next steps for my team")</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Replace the logo/header with your brand’s</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Adjust the chip help text</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Don't</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Delete/rewrite the template CSS</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Replace it with an entirely different visual style</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Remove the verification banner or status tags</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Remove the references section</span></li> </ul> </div> </div> <div class="bg-dark-900 rounded-xl border border-dark-600 p-5 mb-6"> <div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">safe editing: changes only the label, keeps the structure/CSS</span><span class="text-xs text-neutral-500">illustrative</span></div> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-neutral-500">&lt;!-- antes --&gt;</span>
 &lt;h2 class="section-title"&gt;Insight acionável&lt;/h2&gt;
 
 <span class="text-neutral-500">&lt;!-- depois (rótulo seu, classe intacta) --&gt;</span>
-&lt;h2 class="section-title"&gt;O que <span class="text-purple-400">&lt;meu time&gt;</span> faz na segunda-feira&lt;/h2&gt;</pre>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> Why keep the CSS</h3>
-<p class="text-neutral-300 text-sm">The design (clean, professional, Montserrat / Roboto Mono, blue highlights) makes the briefing look trustworthy and readable on any machine, with no build step. If you change the entire style, you lose consistency across reports and risk breaking the layout. Rule of thumb: <strong>edit what you read, preserve what you see</strong>.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-4" id="topico-4">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">🧠 Subagent model</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t4-p1">Each lens is an agent <code class="font-mono text-purple-400">general-purpose</code> independently. You can run <strong class="text-neutral-100">different lenses in different models</strong> (Opus, Sonnet, Haiku) and balance cost and quality: heavy reasoning where it matters, a lightweight model where the task is straightforward.</p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">⬆</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Stronger model for the lenses that reason</h4><p class="text-neutral-300 text-sm">O <strong>skeptical</strong> (builds the strongest counterargument) and the <strong>academic</strong> (weighs evidence and effect size) benefit from a more robust reasoning model.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">⬇</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Lightweight model for the more direct lenses</h4><p class="text-neutral-300 text-sm">Factual collection of parallels and figures (historian, part of the practical track) often works well with a cheaper model — you cut costs without losing coverage.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">⚖</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Verification (Phase 4) deserves care</h4><p class="text-neutral-300 text-sm">This is the step that makes the report honest. If you need to save time, cut back on the lenses — not on the verifiers that check primary sources.</p></div>
-</div>
-</div>
-<div class="bg-purple-500/10 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">🎚️</span> This is an advanced lever</h3>
-<p class="text-neutral-300 text-sm">The default (same model for everyone) works very well. Change the model for a subagent only when cost or usage limits become a real problem—and measure before assuming the cheaper model lowered quality.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-5" id="topico-5">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">🔀 Use with Codex and other agents</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t5-p1">The skill is <strong class="text-purple-400">self-contained and portable</strong>: it only depends on native tools (agent, writing, web search/fetch) and the template in the same folder. That’s why it travels to other agents—only <strong class="text-neutral-100">where the folder lives</strong>.</p>
-<div class="bg-dark-900 rounded-xl border border-dark-600 p-5 mb-6">
-<div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">the same folder, in different agents</span><span class="text-xs text-neutral-500">illustrative</span></div>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed">.claude/skills/arckhe-storm-research/   <span class="text-neutral-500"># Claude Code</span>
+&lt;h2 class="section-title"&gt;O que <span class="text-purple-400">&lt;meu time&gt;</span> faz na segunda-feira&lt;/h2&gt;</pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> Why keep the CSS</h3> <p class="text-neutral-300 text-sm">The design (clean, professional, Montserrat / Roboto Mono, blue highlights) makes the briefing look trustworthy and readable on any machine, with no build step. If you change the entire style, you lose consistency across reports and risk breaking the layout. Rule of thumb: <strong>edit what you read, preserve what you see</strong>.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-4" id="topico-4"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🧠 Subagent model</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t4-p1">Each lens is an agent <code class="font-mono text-purple-400">general-purpose</code> independently. You can run <strong class="text-neutral-100">different lenses in different models</strong> (Opus, Sonnet, Haiku) and balance cost and quality: heavy reasoning where it matters, a lightweight model where the task is straightforward.</p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">⬆</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Stronger model for the lenses that reason</h4><p class="text-neutral-300 text-sm">O <strong>skeptical</strong> (builds the strongest counterargument) and the <strong>academic</strong> (weighs evidence and effect size) benefit from a more robust reasoning model.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">⬇</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Lightweight model for the more direct lenses</h4><p class="text-neutral-300 text-sm">Factual collection of parallels and figures (historian, part of the practical track) often works well with a cheaper model — you cut costs without losing coverage.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">⚖</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Verification (Phase 4) deserves care</h4><p class="text-neutral-300 text-sm">This is the step that makes the report honest. If you need to save time, cut back on the lenses — not on the verifiers that check primary sources.</p></div> </div> </div> <div class="bg-purple-500/10 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-base font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">🎚️</span> This is an advanced lever</h3> <p class="text-neutral-300 text-sm">The default (same model for everyone) works very well. Change the model for a subagent only when cost or usage limits become a real problem—and measure before assuming the cheaper model lowered quality.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-5" id="topico-5"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🔀 Use with Codex and other agents</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t5-p1">The skill is <strong class="text-purple-400">self-contained and portable</strong>: it only depends on native tools (agent, writing, web search/fetch) and the template in the same folder. That’s why it travels to other agents—only <strong class="text-neutral-100">where the folder lives</strong>.</p> <div class="bg-dark-900 rounded-xl border border-dark-600 p-5 mb-6"> <div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">the same folder, in different agents</span><span class="text-xs text-neutral-500">illustrative</span></div> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed">.claude/skills/arckhe-storm-research/   <span class="text-neutral-500"># Claude Code</span>
 .codex/skills/arckhe-storm-research/    <span class="text-neutral-500"># Codex</span>
 .agents/skills/arckhe-storm-research/   <span class="text-neutral-500"># outros agentes</span>
    ├── SKILL.md
-   └── report-template.html</pre>
-</div>
-<div class="bg-purple-500/10 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🧳</span> Why it’s portable</h3>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>No external scripts, APIs, or paid services—just text + native tools.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>The two files go together: <code class="font-mono">SKILL.md</code> + <code class="font-mono">report-template.html</code>.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>The same 4-phase idea works—as long as the agent knows how to launch subagents in parallel and search the web.</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> What may vary across agents</h3>
-<p class="text-neutral-300 text-sm">The exact name of the subagent and search tools may vary from one agent to another. If another agent doesn’t support subagent parallelism or web access, the essence remains—you just lose the advantage of running all five lenses at once.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-6" id="topico-6">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">🌐 Carry STORM principles forward</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t6-p1">Strip away the HTML and pipeline, and what remains is <strong class="text-neutral-100">two transferable principles</strong>: (1) multiple deliberate perspectives instead of just one, and (2) adversarial verification before trusting the results. They are useful for much more than research.</p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-semibold mb-1">🏛️ Decision-making board</div><p class="text-xs text-neutral-400">Different roles weigh in on a choice; contradiction becomes input, not noise.</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-semibold mb-1">🔥 Roast your plan</div><p class="text-xs text-neutral-400">A skeptical agent deliberately challenges your proposal before you bet on it.</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-semibold mb-1">🔎 Multi-lens code review</div><p class="text-xs text-neutral-400">Security, performance, and readability as separate lenses on the same diff.</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-semibold mb-1">✅ Fact-check any text</div><p class="text-xs text-neutral-400">Phase 4 alone: each claim checked against the primary source, with a verdict.</p></div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ What to transfer</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Deliberate roles that disagree on purpose</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Map the contradiction instead of hiding it</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Verify before making a claim; reveal what’s a hypothesis</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ What not to copy blindly</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Stacking identical agents thinking that covers more</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Present convergence from an author-created panel as consensus</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Skip verification because "it looks right"</span></li>
-</ul>
-</div>
-</div>
-<!-- CHECAGEM LEVE -->
-<div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-3-3#q1">
-<p class="font-medium mb-4">Self-recovery (optional): when adding a 6th lens, what MUST it preserve for the synthesis to keep working?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">A catchy name and a custom emoji</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">The 3 required outputs: CENTRAL POSITION, STRONGEST EVIDENCE, and THE ONE THING</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">Run on a different model from the other lenses</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Module summary</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Adding a lens = copy the template</strong><span class="text-neutral-400"> — same role + the 3 required outputs, or the synthesis won’t fit it in.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Context targets the reader</strong><span class="text-neutral-400"> — directs the insight without biasing the lenses’ research.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Edit the content, preserve the CSS</strong><span class="text-neutral-400"> — labels and sections, yes; the entire visual style, no.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Portable and transferable</strong><span class="text-neutral-400"> — works in Codex/others, and the principles apply to other workflows.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-purple-400 mb-2">Next module:</h3><p class="text-neutral-300">3.4 — Best Practices and Pitfalls</p></div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to Track</a>
-<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-4.html">Next Module →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>STORM Research · ARCKHÉ Course · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p></div>
-</footer>
-<script>
-    (function () {
+   └── report-template.html</pre> </div> <div class="bg-purple-500/10 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🧳</span> Why it’s portable</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>No external scripts, APIs, or paid services—just text + native tools.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>The two files go together: <code class="font-mono">SKILL.md</code> + <code class="font-mono">report-template.html</code>.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>The same 4-phase idea works—as long as the agent knows how to launch subagents in parallel and search the web.</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> What may vary across agents</h3> <p class="text-neutral-300 text-sm">The exact name of the subagent and search tools may vary from one agent to another. If another agent doesn’t support subagent parallelism or web access, the essence remains—you just lose the advantage of running all five lenses at once.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-6" id="topico-6"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🌐 Carry STORM principles forward</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question in this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t6-p1">Strip away the HTML and pipeline, and what remains is <strong class="text-neutral-100">two transferable principles</strong>: (1) multiple deliberate perspectives instead of just one, and (2) adversarial verification before trusting the results. They are useful for much more than research.</p> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-semibold mb-1">🏛️ Decision-making board</div><p class="text-xs text-neutral-400">Different roles weigh in on a choice; contradiction becomes input, not noise.</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-semibold mb-1">🔥 Roast your plan</div><p class="text-xs text-neutral-400">A skeptical agent deliberately challenges your proposal before you bet on it.</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-semibold mb-1">🔎 Multi-lens code review</div><p class="text-xs text-neutral-400">Security, performance, and readability as separate lenses on the same diff.</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-semibold mb-1">✅ Fact-check any text</div><p class="text-xs text-neutral-400">Phase 4 alone: each claim checked against the primary source, with a verdict.</p></div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ What to transfer</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Deliberate roles that disagree on purpose</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Map the contradiction instead of hiding it</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Verify before making a claim; reveal what’s a hypothesis</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ What not to copy blindly</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Stacking identical agents thinking that covers more</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Present convergence from an author-created panel as consensus</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Skip verification because "it looks right"</span></li> </ul> </div> </div> <div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-arckhé-check="modulo-3-3#q1"> <p class="font-medium mb-4">Self-recovery (optional): when adding a 6th lens, what MUST it preserve for the synthesis to keep working?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">A catchy name and a custom emoji</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">The 3 required outputs: CENTRAL POSITION, STRONGEST EVIDENCE, and THE ONE THING</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">Run on a different model from the other lenses</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Module summary</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Adding a lens = copy the template</strong><span class="text-neutral-400"> — same role + the 3 required outputs, or the synthesis won’t fit it in.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Context targets the reader</strong><span class="text-neutral-400"> — directs the insight without biasing the lenses’ research.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Edit the content, preserve the CSS</strong><span class="text-neutral-400"> — labels and sections, yes; the entire visual style, no.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Portable and transferable</strong><span class="text-neutral-400"> — works in Codex/others, and the principles apply to other workflows.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-purple-400 mb-2">Next module:</h3><p class="text-neutral-300">3.4 — Best Practices and Pitfalls</p></div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to Track</a> <a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-4.html">Next Module →</a> </div> </div> </section> </main> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>STORM Research · ARCKHÉ Course · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></p></div> </footer> <script> (function () {
       const themeToggle = document.getElementById('theme-toggle');
       const darkIcon = document.getElementById('theme-toggle-dark-icon');
       const lightIcon = document.getElementById('theme-toggle-light-icon');
@@ -577,23 +112,16 @@ salvo se eu disser o contrário.</pre>
         sync(); if (window.ARCKHÉ && ARCKHÉ.applyPrefs) try { ARCKHÉ.applyPrefs(); } catch(e){}
       });
     })();
-    function openModal(){} function closeModal(){}
-  </script>
-<script src="../../../assets/learn.js"></script>
-<script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') window.ARCKHÉ.init();
+    function openModal(){} function closeModal(){} </script> <script src="../../../assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') window.ARCKHÉ.init();
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ARCKHÉ && ARCKHÉ.registerCheck) {
         ARCKHÉ.registerCheck('modulo-3-3#q1', {
           answer: 1,
           explain: {
-            0: 'Nome e emoji ajudam a leitura, mas nêo sêo o que faz a síntese funcionar. O que importa é o formato das saídas.',
-            1: 'Exato: sem as três saídas no mesmo formato das outras lentes, o mapa de contradições e a síntese nêo conseguem cruzar a lente nova.',
-            2: 'Modelo por subagente é uma escolha de custo/qualidade — nêo é requisito para a lente entrar na síntese.'
+            0: 'Nome e emoji ajudam a leitura, mas não são o que faz a síntese funcionar. O que importa é o formato das saídas.',
+            1: 'Exato: sem as três saídas no mesmo formato das outras lentes, o mapa de contradições e a síntese não conseguem cruzar a lente nova.',
+            2: 'Modelo por subagente é uma escolha de custo/qualidade — não é requisito para a lente entrar na síntese.'
           }
         });
       }
-    });
-  </script>
-</body>
-</html>
+    }); </script> </body> </html> 

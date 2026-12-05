@@ -1,13 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="storm-research" name="ARCKHÉ-course"/>
-<meta content="Módulo 2.4 — Seu primeiro relatório STORM: escolher um bom tópico, disparar o pipeline com um prompt, acompanhar as cinco lentes, abrir o briefing HTML e pedir uma V2/V3." name="description"/>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="storm-research" name="ARCKHÉ-course"> <meta content="Módulo 2.4 — Seu primeiro relatório STORM: escolher um bom tópico, disparar o pipeline com um prompt, acompanhar as cinco lentes, abrir o briefing HTML e pedir uma V2/V3." name="description"> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -33,17 +55,7 @@
       var a = ACC[p.accent] || ACC.emerald;
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%'); s.setProperty('--accent', 'hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; } catch(e){} }
-  })();
-  </script>
-<title>Módulo 2.4 · Seu primeiro relatório | STORM Research</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <title>Módulo 2.4 · Seu primeiro relatório | STORM Research</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="../../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "storm-research",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -64,477 +76,10 @@
         { "id": "3-4", "title": "3.4 Boas praticas e armadilhas", "topics": 6, "href": "curso/trilha3/modulo-3-4.html" }
       ]}
     ]
-  }
-  </script>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    [data-ARCKHÉ-topic], [id^="topico-"] { scroll-margin-top: 5rem; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37,99,235,0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .hover\:bg-blue-500\/30:hover { background-color: rgba(37,99,235,0.18); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-storm-research/curso/trilha2/modulo-2-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-storm-research/en/curso/trilha2/modulo-2-4.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-storm-research/es/curso/trilha2/modulo-2-4.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-2-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha2/modulo-2-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha2/modulo-2-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:text-blue-400 focus:rounded-lg" href="#conteudo">Pular para o conteudo</a>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🌩️</span><span class="font-bold text-lg hidden sm:inline">STORM Research</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">Pratica</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Avancado</span>
-</a>
-<button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-ARCKHÉ-journey-open="" type="button">
-<span aria-hidden="true">◷</span><span>Minha jornada</span>
-<span aria-hidden="true" class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
-</button>
-<div class="relative">
-<button aria-expanded="false" aria-haspopup="true" class="ARCKHÉ-appearance-trigger" data-ARCKHÉ-appearance-toggle="#appearance-pop" title="Aparencia e leitura" type="button">
-<span aria-hidden="true">◑</span><span class="hidden sm:inline text-sm">Aparencia</span>
-</button>
-<div class="ARCKHÉ-appearance-pop" data-ARCKHÉ-appearance="" data-open="false" id="appearance-pop" style="right:0;">
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Leitura</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span><div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Confortavel</button>
-</div></div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span><div class="ARCKHÉ-accent-grid">
-<button data-accent="emerald" data-ARCKHÉ-set-accent="emerald" title="Esmeralda" type="button"></button><button data-accent="blue" data-ARCKHÉ-set-accent="blue" title="Azul" type="button"></button><button data-accent="purple" data-ARCKHÉ-set-accent="purple" title="Roxo" type="button"></button><button data-accent="amber" data-ARCKHÉ-set-accent="amber" title="Ambar" type="button"></button><button data-accent="teal" data-ARCKHÉ-set-accent="teal" title="Teal" type="button"></button><button data-accent="rose" data-ARCKHÉ-set-accent="rose" title="Rose" type="button"></button>
-</div></div>
-</div>
-</div>
-<button aria-label="Alternar claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle" title="Alternar claro/escuro">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-blue-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-blue-400" href="index.html">Trilha 2</a><span>/</span>
-<span class="text-blue-400">Módulo 2.4</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.4</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🚀 Seu primeiro relatório</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">A skill está instalada e você já conhece o pipeline. Hora de rodar de verdade: escolher um tópico que valha as cinco lentes, disparar com um prompt, acompanhar a pesquisa, abrir o briefing HTML no navegador e pedir uma nova versêo. Tudo com blocos prontos para copiar e colar.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~35</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Interm.</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-<div class="mt-6 max-w-md"><div aria-label="Progresso do módulo 2.4" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-ARCKHÉ-meter="modulo:2-4" role="progressbar">
-<div class="ARCKHÉ-meter-label flex items-center justify-between mb-2"><strong class="text-sm">Progresso do módulo</strong><span class="ARCKHÉ-meter-pct text-blue-400 font-bold">0%</span></div>
-<div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div><span class="ARCKHÉ-meter-count text-xs text-neutral-400">0 de 6 tópicos lidos</span>
-</div></div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10">
-<!-- TOC -->
-<nav aria-label="Índice da página" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-sm text-neutral-400 mb-3">Seçêo <span class="ARCKHÉ-toc-pos">1</span> de <span class="ARCKHÉ-toc-total">6</span></p>
-<ul class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-1">1. Escolher um bom tópico</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-2">2. O prompt para disparar</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-3">3. Acompanhar as 5 lentes</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-4">4. A nota de convergência</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-5">5. Abrir o HTML</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-6">6. Pedir V2/V3</a></li>
-</ul>
-</nav>
-<main class="ARCKHÉ-prose min-w-0" id="conteudo">
-<!-- TÓPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-4#topico-1" id="topico-1">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">🧭 Escolher um bom tópico</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-4-t1-p1">O STORM só compensa quando o tema dá às cinco lentes <strong class="text-neutral-100">algo para discordar</strong>. Um bom tópico tem mais de um lado defensável e afirmações que dá para checar contra fontes reais. Se a resposta é um fato único e indiscutível, uma busca rápida resolve — e rodar nove a onze agentes seria desperdício.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed">O diagrama abaixo é o mapa deste módulo: do tópico que você escolhe até o briefing que você abre. Cada parada é um dos próximos tópicos.</p>
-<div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="Fluxo do primeiro relatório: do seu tópico ao prompt, às cinco lentes que pesquisam na web, ao briefing HTML verificado e ao comando que o abre" class="w-full h-auto" role="img" viewbox="0 0 1000 300">
-<defs>
-<lineargradient id="m24-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#60a5fa"></stop><stop offset="1" stop-color="#3b82f6"></stop></lineargradient>
-<filter height="180%" id="m24-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m24-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#3b82f6" opacity="0.1" r="1.3"></circle></pattern>
-<marker id="m24-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#9ca3af"></path></marker>
-<marker id="m24-ahb" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#60a5fa"></path></marker>
-</defs>
-<rect fill="url(#m24-grid)" height="300" width="1000" x="0" y="0"></rect>
-<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle" x="500" y="34">Do tópico ao briefing — o caminho do seu primeiro relatório</text>
-<!-- 1: tópico -->
-<rect fill="#0e1622" height="56" rx="12" stroke="url(#m24-grad)" stroke-width="2.2" width="120" x="20" y="118"></rect>
-<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="80" y="142">seu tópico</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="80" y="160">multi-perspectiva</text>
-<path d="M140,146 L182,146" fill="none" marker-end="url(#m24-ahb)" stroke="#60a5fa" stroke-width="2"></path>
-<!-- 2: prompt -->
-<rect fill="#0e1622" height="56" rx="12" stroke="url(#m24-grad)" stroke-width="2.2" width="120" x="182" y="118"></rect>
-<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="242" y="142">prompt</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="242" y="160">+ leitor-alvo</text>
-<path d="M302,146 L344,146" fill="none" marker-end="url(#m24-ahb)" stroke="#60a5fa" stroke-width="2"></path>
-<!-- 3: 5 lentes (ciano) -->
-<rect fill="#0e1b26" height="80" rx="12" stroke="#697B93" stroke-width="2" width="168" x="344" y="106"></rect>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="428" y="128">5 lentes na web</text>
-<g fill="#697B93">
-<circle cx="370" cy="156" r="7"></circle><circle cx="399" cy="156" r="7"></circle><circle cx="428" cy="156" r="7"></circle><circle cx="457" cy="156" r="7"></circle><circle cx="486" cy="156" r="7"></circle>
-</g>
-<text fill="#7fd0f5" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="428" y="178">em paralelo</text>
-<path d="M512,146 L554,146" fill="none" marker-end="url(#m24-ahb)" stroke="#60a5fa" stroke-width="2"></path>
-<!-- 4: briefing (glow) -->
-<g filter="url(#m24-glow)"><rect fill="#0e1622" height="60" rx="12" stroke="url(#m24-grad)" stroke-width="2.6" width="150" x="554" y="116"></rect></g>
-<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="629" y="142">briefing.html</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="629" y="161">verificado · v2</text>
-<path d="M704,146 L746,146" fill="none" marker-end="url(#m24-ahb)" stroke="#60a5fa" stroke-width="2"></path>
-<!-- 5: abrir -->
-<rect fill="#0e1622" height="56" rx="12" stroke="url(#m24-grad)" stroke-width="2.2" width="130" x="746" y="118"></rect>
-<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="811" y="142">xdg-open</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="811" y="160">abre no navegador</text>
-<!-- ciclo V3 -->
-<path d="M629,176 C629,250 242,250 242,176" fill="none" marker-end="url(#m24-ahb)" opacity="0.6" stroke="#60a5fa" stroke-dasharray="6 6" stroke-width="1.6"></path>
-<text fill="#7fb6fb" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="435" y="270">pedir V2/V3 reinicia o ciclo a partir do briefing</text>
-</svg>
-</div>
-<p class="text-xs text-neutral-500 mb-6">O caminho do Módulo 2.4: você escolhe o tópico, dispara com um prompt, as cinco lentes pesquisam na web em paralelo (ciano), o Claude sintetiza e verifica num <code class="font-mono">briefing.html</code> (azul) e você o abre. A linha tracejada é a iteraçêo — pedir uma V3 recomeça a partir do relatório.</p>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O que faz um bom tópico STORM</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Tem <strong class="text-neutral-100">mais de um lado defensável</strong> — dá para o cético atacar.</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Tem números, estudos ou alegações que dá para <strong class="text-neutral-100">checar contra a fonte</strong>.</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Envolve hype, dinheiro ou incentivos — terreno do economista e do historiador.</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>A decisêo importa: estar errado custa caro.</span></li>
-</ul>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">✓ Bons tópicos</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>"Vale a pena migrar minha stack para arquitetura serverless?"</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>"Agentes de voz sêo hype ou negócio real para clínicas?"</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>"O modelo de assinatura ainda funciona para SaaS B2B em 2026?"</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Tópicos fracos (busca rápida basta)</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Qual a capital da França?"</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Como converter 50 milhas em quilômetros?"</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Liste os planetas do sistema solar."</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Dica de escopo</h3>
-<p class="text-neutral-300 text-sm">Tópico amplo demais ("o futuro da IA") dilui as lentes; estreito demais vira fato único. O ponto ideal é uma <strong>pergunta de decisêo</strong> com recorte: setor, público ou ano. "Agentes de voz" é vago — "agentes de voz para clínicas odontológicas em 2026" dá às lentes onde cavar.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-4#topico-2" id="topico-2">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">▶️ O prompt para disparar</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-4-t2-p1">Nêo há comando especial: você invoca a skill em <strong class="text-neutral-100">linguagem natural</strong>. Basta nomear o método e dizer para <strong class="text-blue-400">quem</strong> o relatório é. Esse "para quem" é o leitor-alvo da Fase 0 — é o que faz a seçêo de insight acionável falar com você, nêo com uma pessoa genérica.</p>
-<!-- COPY-RUN 1 -->
-<div class="bg-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<div class="flex items-center gap-2 mb-3"><span class="text-xs font-semibold uppercase tracking-wide text-blue-400">Copy-run</span><span class="text-xs text-neutral-500">cole no Claude Code</span></div>
-<p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">🎯 Objetivo:</span> disparar o pipeline de 4 fases já mirando no seu leitor.</p>
-<div class="bg-dark-900 rounded-lg border border-dark-600 p-4 mb-4">
-<div class="flex items-center justify-between mb-2"><span class="text-xs font-mono text-neutral-500">prompt para colar</span><span class="text-xs text-neutral-500">⌘/Ctrl+C</span></div>
-<pre class="font-mono text-sm text-neutral-200 overflow-x-auto leading-relaxed whitespace-pre-wrap">Rode um Storm Research sobre <span class="text-yellow-400">&lt;seu tópico&gt;</span>. O leitor é <span class="text-yellow-400">&lt;seu papel&gt;</span>.</pre>
-</div>
-<p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">✅ Como verificar:</span> o Claude responde com a interpretaçêo do tópico em <strong>uma linha</strong>, declara o leitor-alvo e avisa "rodando 5 lentes em paralelo, depois verificaçêo". Se ele começar a responder sem disparar agentes, a skill nêo foi invocada — confira a instalaçêo (Módulo 2.2).</p>
-<div class="bg-dark-900/60 rounded-lg border border-dark-600 p-4">
-<span class="text-xs text-neutral-500 block mb-1">exemplo preenchido</span>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">Rode um Storm Research sobre agentes de voz para clínicas. O leitor é dono de uma clínica odontológica.</pre>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> Por que nomear o leitor</h3>
-<p class="text-neutral-300 text-sm">A Fase 0 usa o <strong>papel do leitor</strong> para direcionar o insight acionável e o guia de segurança das afirmações. "Dono de clínica" recebe movimentos de negócio; "engenheiro de plataforma" recebe trade-offs técnicos. Se você nêo disser, a skill assume "um profissional prático ou tomador de decisêo na área" — funciona, mas é mais genérico.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-4#topico-3" id="topico-3">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">👀 Acompanhar as 5 lentes</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-4-t3-p1">Logo após o disparo, a Fase 1 cria <strong class="text-blue-400">cinco subagentes</strong> <code class="font-mono">general-purpose</code> numa única mensagem. Eles rodam <strong class="text-neutral-100">em paralelo</strong>, cada um buscando na web sob a sua lente. Na interface, você os vê surgir na lista de tarefas — nêo precisa fazer nada, só observar.</p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-semibold mb-1">🔭 Cinco tarefas em paralelo</div><p class="text-xs text-neutral-400">Prático, Acadêmico, Cético, Economista e Historiador rodam ao mesmo tempo.</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-semibold mb-1">🌐 Cada um busca na web</div><p class="text-xs text-neutral-400">Você vê as buscas reais acontecendo sob cada subagente.</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-semibold mb-1">🖱️ Dá para clicar e abrir</div><p class="text-xs text-neutral-400">Clique numa tarefa para ver o prompt exato daquela lente e o que ela achou.</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-semibold mb-1">📏 &lt;400 palavras cada</div><p class="text-xs text-neutral-400">Cada lente devolve POSIÇêO, EVIDÊNCIA (com URLs) e A ÚNICA COISA.</p></div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">⏱️</span> O que esperar enquanto roda</h3>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li><strong>É normal demorar:</strong> cinco agentes pesquisando na web levam alguns minutos — bem mais que uma resposta direta.</li>
-<li><strong>Convivem, nêo conversam:</strong> os subagentes nêo falam entre si; só a sessêo principal lê os cinco resultados.</li>
-<li><strong>Nêo interrompa:</strong> deixe os cinco terminarem antes da síntese. A nota de convergência (próximo tópico) só sai depois.</li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Curiosidade útil</h3>
-<p class="text-neutral-300 text-sm">Abrir o prompt de cada lente é a melhor forma de entender o método por dentro. Você vê que as cinco recebem o <strong>mesmo enquadramento do tópico</strong> e só mudam a lente — é exatamente o que você vai customizar na Trilha 3.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-4#topico-4" id="topico-4">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">💬 A nota de convergência/divergência</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-4-t4-p1">Quando as cinco lentes retornam, o Claude <strong class="text-neutral-100">nêo despeja os briefings brutos no chat</strong>. Em vez disso, ele publica uma nota curta — 2 a 3 linhas — dizendo onde as lentes convergem e qual é a divergência mais forte. É o seu primeiro sinal do que o relatório vai dizer.</p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">exemplo de nota no chat</span><span class="text-xs text-neutral-500">ilustrativo</span></div>
-<blockquote class="border-l-2 border-blue-500/50 pl-4 text-neutral-300 text-sm italic leading-relaxed">"As cinco lentes convergem em que a adoçêo de agentes de voz cresceu rápido em atendimento. A divergência mais forte é entre o Economista (margens reais ainda magras) e o Profissional Prático (ganho operacional já palpável). O Cético aponta taxas de erro subnotificadas."</blockquote>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">✓ O que a nota faz</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Resume convergência e divergência em poucas linhas</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Nomeia quais lentes brigam e por quê</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Antecipa o que vira "achado" e o que vira "sinal contestado"</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ O que ela NêO é</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Nêo é o despejo dos cinco briefings completos</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Nêo é o relatório final — ainda falta sintetizar e verificar</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Nêo é veredito: convergência é hipótese forte, nêo prova</span></li>
-</ul>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-4#topico-5" id="topico-5">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">🖥️ Abrir o HTML</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-4-t5-p1">Depois da verificaçêo (Fase 4), o briefing final fica salvo em <code class="font-mono text-blue-400">storm-reports/&lt;slug&gt;-briefing.html</code>, relativo à pasta onde você rodou. O Claude já tenta abri-lo para você, mas se precisar abrir à mêo, é um comando só.</p>
-<!-- COPY-RUN 2 -->
-<div class="bg-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<div class="flex items-center gap-2 mb-3"><span class="text-xs font-semibold uppercase tracking-wide text-blue-400">Copy-run</span><span class="text-xs text-neutral-500">rode no terminal</span></div>
-<p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">🎯 Objetivo:</span> abrir o briefing no navegador padrêo (Linux).</p>
-<div class="bg-dark-900 rounded-lg border border-dark-600 p-4 mb-4">
-<div class="flex items-center justify-between mb-2"><span class="text-xs font-mono text-neutral-500">terminal · Linux</span><span class="text-xs text-neutral-500">⌘/Ctrl+C</span></div>
-<pre class="font-mono text-sm text-neutral-200 overflow-x-auto leading-relaxed">xdg-open storm-reports/<span class="text-yellow-400">&lt;slug&gt;</span>-briefing.html</pre>
-</div>
-<p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">✅ Como verificar:</span> o navegador abre o briefing; o topo mostra o <strong>banner de verificaçêo</strong> (ex.: "12/12 checadas, 0 fabricadas, 2 corrigidas, 1 rebaixada"). Sem esse banner, a Fase 4 nêo rodou.</p>
-<div class="bg-dark-900/60 rounded-lg border border-dark-600 p-4">
-<span class="text-xs text-neutral-500 block mb-2">outros sistemas</span>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-neutral-500"># macOS</span>
+  } </script> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}[data-ARCKHÉ-topic],[id^=topico-]{scroll-margin-top:5rem}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:bg-blue-500\/30:hover{background-color:rgba(37,99,235,.18)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-storm-research/curso/trilha2/modulo-2-4.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-storm-research/en/curso/trilha2/modulo-2-4.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-storm-research/es/curso/trilha2/modulo-2-4.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-2-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha2/modulo-2-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha2/modulo-2-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:text-blue-400 focus:rounded-lg" href="#conteudo">Pular para o conteudo</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🌩️</span><span class="font-bold text-lg hidden sm:inline">STORM Research</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Pratica</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Avancado</span> </a> <button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-arckhé-journey-open="" type="button"> <span aria-hidden="true">◷</span><span>Minha jornada</span> <span aria-hidden="true" class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge=""></span> </button> <div class="relative"> <button aria-expanded="false" aria-haspopup="true" class="ARCKHÉ-appearance-trigger" data-arckhé-appearance-toggle="#appearance-pop" title="Aparencia e leitura" type="button"> <span aria-hidden="true">◑</span><span class="hidden sm:inline text-sm">Aparencia</span> </button> <div class="ARCKHÉ-appearance-pop" data-arckhé-appearance="" data-open="false" id="appearance-pop" style="right:0"> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-arckhé-set-theme="claro" type="button">Claro</button><button data-arckhé-set-theme="sepia" type="button">Sepia</button><button data-arckhé-set-theme="contraste" type="button">Alto contraste</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-font="inter" type="button">Inter</button><button data-arckhé-set-font="system" type="button">Sistema</button><button data-arckhé-set-font="leitura" type="button">Leitura</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-fontscale="100" type="button">A</button><button data-arckhé-set-fontscale="112" type="button">A+</button><button data-arckhé-set-fontscale="125" type="button">A++</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span><div class="ARCKHÉ-segment"> <button data-arckhé-set-leading="1.45" type="button">Compacto</button><button data-arckhé-set-leading="1.7" type="button">Confortavel</button> </div></div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span><div class="ARCKHÉ-accent-grid"> <button data-accent="emerald" data-arckhé-set-accent="emerald" title="Esmeralda" type="button"></button><button data-accent="blue" data-arckhé-set-accent="blue" title="Azul" type="button"></button><button data-accent="purple" data-arckhé-set-accent="purple" title="Roxo" type="button"></button><button data-accent="amber" data-arckhé-set-accent="amber" title="Ambar" type="button"></button><button data-accent="teal" data-arckhé-set-accent="teal" title="Teal" type="button"></button><button data-accent="rose" data-arckhé-set-accent="rose" title="Rose" type="button"></button> </div></div> </div> </div> <button aria-label="Alternar claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle" title="Alternar claro/escuro"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Trilha de navegação" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-blue-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-blue-400" href="index.html">Trilha 2</a><span>/</span> <span class="text-blue-400">Módulo 2.4</span> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.4</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🚀 Seu primeiro relatório</h1> <p class="text-lg text-neutral-400 max-w-3xl">A skill está instalada e você já conhece o pipeline. Hora de rodar de verdade: escolher um tópico que valha as cinco lentes, disparar com um prompt, acompanhar a pesquisa, abrir o briefing HTML no navegador e pedir uma nova versão. Tudo com blocos prontos para copiar e colar.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~35</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Interm.</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> <div class="mt-6 max-w-md"><div aria-label="Progresso do módulo 2.4" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-arckhé-meter="modulo:2-4" role="progressbar"> <div class="ARCKHÉ-meter-label flex items-center justify-between mb-2"><strong class="text-sm">Progresso do módulo</strong><span class="ARCKHÉ-meter-pct text-blue-400 font-bold">0%</span></div> <div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div><span class="ARCKHÉ-meter-count text-xs text-neutral-400">0 de 6 tópicos lidos</span> </div></div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10"> <nav aria-label="Índice da página" class="hidden lg:block sticky top-24 self-start" data-arckhé-toc=""> <p class="text-sm text-neutral-400 mb-3">Seção <span class="ARCKHÉ-toc-pos">1</span> de <span class="ARCKHÉ-toc-total">6</span></p> <ul class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-1">1. Escolher um bom tópico</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-2">2. O prompt para disparar</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-3">3. Acompanhar as 5 lentes</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-4">4. A nota de convergência</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-5">5. Abrir o HTML</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400 transition-colors" href="#topico-6">6. Pedir V2/V3</a></li> </ul> </nav> <main class="ARCKHÉ-prose min-w-0" id="conteudo"> <section class="mb-16" data-arckhé-topic="modulo-2-4#topico-1" id="topico-1"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🧭 Escolher um bom tópico</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-4-t1-p1">O STORM só compensa quando o tema dá às cinco lentes <strong class="text-neutral-100">algo para discordar</strong>. Um bom tópico tem mais de um lado defensável e afirmações que dá para checar contra fontes reais. Se a resposta é um fato único e indiscutível, uma busca rápida resolve — e rodar nove a onze agentes seria desperdício.</p> <p class="text-neutral-300 mb-6 leading-relaxed">O diagrama abaixo é o mapa deste módulo: do tópico que você escolhe até o briefing que você abre. Cada parada é um dos próximos tópicos.</p> <div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="Fluxo do primeiro relatório: do seu tópico ao prompt, às cinco lentes que pesquisam na web, ao briefing HTML verificado e ao comando que o abre" class="w-full h-auto" role="img" viewbox="0 0 1000 300"> <defs> <lineargradient id="m24-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#60a5fa"></stop><stop offset="1" stop-color="#3b82f6"></stop></lineargradient> <filter height="180%" id="m24-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m24-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#3b82f6" opacity="0.1" r="1.3"></circle></pattern> <marker id="m24-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#9ca3af"></path></marker> <marker id="m24-ahb" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#60a5fa"></path></marker> </defs> <rect fill="url(#m24-grid)" height="300" width="1000" x="0" y="0"></rect> <text fill="#60a5fa" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle" x="500" y="34">Do tópico ao briefing — o caminho do seu primeiro relatório</text> <rect fill="#0e1622" height="56" rx="12" stroke="url(#m24-grad)" stroke-width="2.2" width="120" x="20" y="118"></rect> <text fill="#60a5fa" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="80" y="142">seu tópico</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="80" y="160">multi-perspectiva</text> <path d="M140,146 L182,146" fill="none" marker-end="url(#m24-ahb)" stroke="#60a5fa" stroke-width="2"></path> <rect fill="#0e1622" height="56" rx="12" stroke="url(#m24-grad)" stroke-width="2.2" width="120" x="182" y="118"></rect> <text fill="#60a5fa" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="242" y="142">prompt</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="242" y="160">+ leitor-alvo</text> <path d="M302,146 L344,146" fill="none" marker-end="url(#m24-ahb)" stroke="#60a5fa" stroke-width="2"></path> <rect fill="#0e1b26" height="80" rx="12" stroke="#697B93" stroke-width="2" width="168" x="344" y="106"></rect> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="428" y="128">5 lentes na web</text> <g fill="#697B93"> <circle cx="370" cy="156" r="7"></circle><circle cx="399" cy="156" r="7"></circle><circle cx="428" cy="156" r="7"></circle><circle cx="457" cy="156" r="7"></circle><circle cx="486" cy="156" r="7"></circle> </g> <text fill="#7fd0f5" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="428" y="178">em paralelo</text> <path d="M512,146 L554,146" fill="none" marker-end="url(#m24-ahb)" stroke="#60a5fa" stroke-width="2"></path> <g filter="url(#m24-glow)"><rect fill="#0e1622" height="60" rx="12" stroke="url(#m24-grad)" stroke-width="2.6" width="150" x="554" y="116"></rect></g> <text fill="#60a5fa" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="629" y="142">briefing.html</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="629" y="161">verificado · v2</text> <path d="M704,146 L746,146" fill="none" marker-end="url(#m24-ahb)" stroke="#60a5fa" stroke-width="2"></path> <rect fill="#0e1622" height="56" rx="12" stroke="url(#m24-grad)" stroke-width="2.2" width="130" x="746" y="118"></rect> <text fill="#60a5fa" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="811" y="142">xdg-open</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="811" y="160">abre no navegador</text> <path d="M629,176 C629,250 242,250 242,176" fill="none" marker-end="url(#m24-ahb)" opacity="0.6" stroke="#60a5fa" stroke-dasharray="6 6" stroke-width="1.6"></path> <text fill="#7fb6fb" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="435" y="270">pedir V2/V3 reinicia o ciclo a partir do briefing</text> </svg> </div> <p class="text-xs text-neutral-500 mb-6">O caminho do Módulo 2.4: você escolhe o tópico, dispara com um prompt, as cinco lentes pesquisam na web em paralelo (ciano), o Claude sintetiza e verifica num <code class="font-mono">briefing.html</code> (azul) e você o abre. A linha tracejada é a iteração — pedir uma V3 recomeça a partir do relatório.</p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O que faz um bom tópico STORM</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Tem <strong class="text-neutral-100">mais de um lado defensável</strong> — dá para o cético atacar.</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Tem números, estudos ou alegações que dá para <strong class="text-neutral-100">checar contra a fonte</strong>.</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Envolve hype, dinheiro ou incentivos — terreno do economista e do historiador.</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>A decisão importa: estar errado custa caro.</span></li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">✓ Bons tópicos</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>"Vale a pena migrar minha stack para arquitetura serverless?"</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>"Agentes de voz são hype ou negócio real para clínicas?"</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>"O modelo de assinatura ainda funciona para SaaS B2B em 2026?"</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Tópicos fracos (busca rápida basta)</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Qual a capital da França?"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Como converter 50 milhas em quilômetros?"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Liste os planetas do sistema solar."</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Dica de escopo</h3> <p class="text-neutral-300 text-sm">Tópico amplo demais ("o futuro da IA") dilui as lentes; estreito demais vira fato único. O ponto ideal é uma <strong>pergunta de decisão</strong> com recorte: setor, público ou ano. "Agentes de voz" é vago — "agentes de voz para clínicas odontológicas em 2026" dá às lentes onde cavar.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-4#topico-2" id="topico-2"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">▶️ O prompt para disparar</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-4-t2-p1">Não há comando especial: você invoca a skill em <strong class="text-neutral-100">linguagem natural</strong>. Basta nomear o método e dizer para <strong class="text-blue-400">quem</strong> o relatório é. Esse "para quem" é o leitor-alvo da Fase 0 — é o que faz a seção de insight acionável falar com você, não com uma pessoa genérica.</p> <div class="bg-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <div class="flex items-center gap-2 mb-3"><span class="text-xs font-semibold uppercase tracking-wide text-blue-400">Copy-run</span><span class="text-xs text-neutral-500">cole no Claude Code</span></div> <p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">🎯 Objetivo:</span> disparar o pipeline de 4 fases já mirando no seu leitor.</p> <div class="bg-dark-900 rounded-lg border border-dark-600 p-4 mb-4"> <div class="flex items-center justify-between mb-2"><span class="text-xs font-mono text-neutral-500">prompt para colar</span><span class="text-xs text-neutral-500">⌘/Ctrl+C</span></div> <pre class="font-mono text-sm text-neutral-200 overflow-x-auto leading-relaxed whitespace-pre-wrap">Rode um Storm Research sobre <span class="text-yellow-400">&lt;seu tópico&gt;</span>. O leitor é <span class="text-yellow-400">&lt;seu papel&gt;</span>.</pre> </div> <p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">✅ Como verificar:</span> o Claude responde com a interpretação do tópico em <strong>uma linha</strong>, declara o leitor-alvo e avisa "rodando 5 lentes em paralelo, depois verificação". Se ele começar a responder sem disparar agentes, a skill não foi invocada — confira a instalação (Módulo 2.2).</p> <div class="bg-dark-900/60 rounded-lg border border-dark-600 p-4"> <span class="text-xs text-neutral-500 block mb-1">exemplo preenchido</span> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">Rode um Storm Research sobre agentes de voz para clínicas. O leitor é dono de uma clínica odontológica.</pre> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> Por que nomear o leitor</h3> <p class="text-neutral-300 text-sm">A Fase 0 usa o <strong>papel do leitor</strong> para direcionar o insight acionável e o guia de segurança das afirmações. "Dono de clínica" recebe movimentos de negócio; "engenheiro de plataforma" recebe trade-offs técnicos. Se você não disser, a skill assume "um profissional prático ou tomador de decisão na área" — funciona, mas é mais genérico.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-4#topico-3" id="topico-3"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">👀 Acompanhar as 5 lentes</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-4-t3-p1">Logo após o disparo, a Fase 1 cria <strong class="text-blue-400">cinco subagentes</strong> <code class="font-mono">general-purpose</code> numa única mensagem. Eles rodam <strong class="text-neutral-100">em paralelo</strong>, cada um buscando na web sob a sua lente. Na interface, você os vê surgir na lista de tarefas — não precisa fazer nada, só observar.</p> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-semibold mb-1">🔭 Cinco tarefas em paralelo</div><p class="text-xs text-neutral-400">Prático, Acadêmico, Cético, Economista e Historiador rodam ao mesmo tempo.</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-semibold mb-1">🌐 Cada um busca na web</div><p class="text-xs text-neutral-400">Você vê as buscas reais acontecendo sob cada subagente.</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-semibold mb-1">🖱️ Dá para clicar e abrir</div><p class="text-xs text-neutral-400">Clique numa tarefa para ver o prompt exato daquela lente e o que ela achou.</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-blue-400 font-semibold mb-1">📏 &lt;400 palavras cada</div><p class="text-xs text-neutral-400">Cada lente devolve POSIÇão, EVIDÊNCIA (com URLs) e A ÚNICA COISA.</p></div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">⏱️</span> O que esperar enquanto roda</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li><strong>É normal demorar:</strong> cinco agentes pesquisando na web levam alguns minutos — bem mais que uma resposta direta.</li> <li><strong>Convivem, não conversam:</strong> os subagentes não falam entre si; só a sessão principal lê os cinco resultados.</li> <li><strong>Não interrompa:</strong> deixe os cinco terminarem antes da síntese. A nota de convergência (próximo tópico) só sai depois.</li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Curiosidade útil</h3> <p class="text-neutral-300 text-sm">Abrir o prompt de cada lente é a melhor forma de entender o método por dentro. Você vê que as cinco recebem o <strong>mesmo enquadramento do tópico</strong> e só mudam a lente — é exatamente o que você vai customizar na Trilha 3.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-4#topico-4" id="topico-4"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">💬 A nota de convergência/divergência</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-4-t4-p1">Quando as cinco lentes retornam, o Claude <strong class="text-neutral-100">não despeja os briefings brutos no chat</strong>. Em vez disso, ele publica uma nota curta — 2 a 3 linhas — dizendo onde as lentes convergem e qual é a divergência mais forte. É o seu primeiro sinal do que o relatório vai dizer.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <div class="flex items-center justify-between mb-3"><span class="text-xs font-mono text-neutral-500">exemplo de nota no chat</span><span class="text-xs text-neutral-500">ilustrativo</span></div> <blockquote class="border-l-2 border-blue-500/50 pl-4 text-neutral-300 text-sm italic leading-relaxed">"As cinco lentes convergem em que a adoção de agentes de voz cresceu rápido em atendimento. A divergência mais forte é entre o Economista (margens reais ainda magras) e o Profissional Prático (ganho operacional já palpável). O Cético aponta taxas de erro subnotificadas."</blockquote> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">✓ O que a nota faz</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Resume convergência e divergência em poucas linhas</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Nomeia quais lentes brigam e por quê</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Antecipa o que vira "achado" e o que vira "sinal contestado"</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ O que ela Não é</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Não é o despejo dos cinco briefings completos</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Não é o relatório final — ainda falta sintetizar e verificar</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Não é veredito: convergência é hipótese forte, não prova</span></li> </ul> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-4#topico-5" id="topico-5"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🖥️ Abrir o HTML</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-4-t5-p1">Depois da verificação (Fase 4), o briefing final fica salvo em <code class="font-mono text-blue-400">storm-reports/&lt;slug&gt;-briefing.html</code>, relativo à pasta onde você rodou. O Claude já tenta abri-lo para você, mas se precisar abrir à mão, é um comando só.</p> <div class="bg-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <div class="flex items-center gap-2 mb-3"><span class="text-xs font-semibold uppercase tracking-wide text-blue-400">Copy-run</span><span class="text-xs text-neutral-500">rode no terminal</span></div> <p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">🎯 Objetivo:</span> abrir o briefing no navegador padrão (Linux).</p> <div class="bg-dark-900 rounded-lg border border-dark-600 p-4 mb-4"> <div class="flex items-center justify-between mb-2"><span class="text-xs font-mono text-neutral-500">terminal · Linux</span><span class="text-xs text-neutral-500">⌘/Ctrl+C</span></div> <pre class="font-mono text-sm text-neutral-200 overflow-x-auto leading-relaxed">xdg-open storm-reports/<span class="text-yellow-400">&lt;slug&gt;</span>-briefing.html</pre> </div> <p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">✅ Como verificar:</span> o navegador abre o briefing; o topo mostra o <strong>banner de verificação</strong> (ex.: "12/12 checadas, 0 fabricadas, 2 corrigidas, 1 rebaixada"). Sem esse banner, a Fase 4 não rodou.</p> <div class="bg-dark-900/60 rounded-lg border border-dark-600 p-4"> <span class="text-xs text-neutral-500 block mb-2">outros sistemas</span> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-neutral-500"># macOS</span>
 open storm-reports/<span class="text-yellow-400">&lt;slug&gt;</span>-briefing.html
 <span class="text-neutral-500"># Windows</span>
-start "" storm-reports\<span class="text-yellow-400">&lt;slug&gt;</span>-briefing.html</pre>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> O que é o &lt;slug&gt;</h3>
-<p class="text-neutral-300 text-sm">O <code class="font-mono">&lt;slug&gt;</code> é o seu tópico em kebab-case, derivado na Fase 0. "Agentes de voz para clínicas" vira <code class="font-mono">agentes-de-voz-para-clinicas</code>, e o arquivo fica <code class="font-mono">storm-reports/agentes-de-voz-para-clinicas-briefing.html</code>. Nêo lembra o nome? Rode <code class="font-mono">ls storm-reports/</code>.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-4#topico-6" id="topico-6">
-<div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">🔁 Pedir V2/V3</h2>
-</div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-4-t6-p1">O primeiro briefing raramente é o último. <strong class="text-neutral-100">Iterar é parte do método</strong>: o relatório aponta a "sexta lente ausente" — a perspectiva que ninguém cobriu. Pedir que o Claude rode essa lente e gere uma nova versêo fecha o buraco mais óbvio do seu primeiro relatório.</p>
-<!-- COPY-RUN 3 -->
-<div class="bg-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<div class="flex items-center gap-2 mb-3"><span class="text-xs font-semibold uppercase tracking-wide text-blue-400">Copy-run</span><span class="text-xs text-neutral-500">cole no Claude Code</span></div>
-<p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">🎯 Objetivo:</span> rodar a sexta lente ausente e gerar uma nova versêo do briefing.</p>
-<div class="bg-dark-900 rounded-lg border border-dark-600 p-4 mb-4">
-<div class="flex items-center justify-between mb-2"><span class="text-xs font-mono text-neutral-500">prompt de iteraçêo</span><span class="text-xs text-neutral-500">⌘/Ctrl+C</span></div>
-<pre class="font-mono text-sm text-neutral-200 overflow-x-auto leading-relaxed whitespace-pre-wrap">Rode a 6ª lente ausente (<span class="text-yellow-400">&lt;a lente que faltou&gt;</span>) sobre o mesmo tópico, verifique as novas citações e gere uma V3 do briefing.</pre>
-</div>
-<p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">✅ Como verificar:</span> um novo arquivo <code class="font-mono">storm-reports/&lt;slug&gt;-briefing-v3.html</code> (ou o mesmo atualizado) com a nova perspectiva integrada aos achados e o <strong>banner de verificaçêo reescrito</strong> para as novas citações.</p>
-<div class="bg-dark-900/60 rounded-lg border border-dark-600 p-4">
-<span class="text-xs text-neutral-500 block mb-1">outras iterações úteis</span>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">Aprofunde o achado <span class="text-yellow-400">&lt;N&gt;</span> com mais fontes primárias e atualize a nota de confiabilidade.</pre>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Iterar &gt; rodar do zero</h3>
-<p class="text-neutral-300 text-sm">Cada versêo herda a verificaçêo já feita e só acrescenta o que faltava — sai mais barato que rodar um STORM novo. Mas lembre do teto: <strong>máximo cinco lentes por rodada e um verificador por cluster</strong>. A "6ª lente" é uma nova rodada focada, nêo inflar o painel.</p>
-</div>
-<!-- CHECAGEM LEVE -->
-<div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-2-4#q1">
-<p class="font-medium mb-4">Auto-recuperaçêo (opcional): qual destes dispara corretamente um Storm Research direcionado?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">"Me dê um resumo rápido sobre agentes de voz."</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">"Rode um Storm Research sobre agentes de voz. O leitor é dono de uma agência."</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">"Pesquise tudo sobre agentes de voz com 100 agentes."</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Bom tópico = tem mais de um lado</strong><span class="text-neutral-400"> — multi-perspectiva e afirmações checáveis; fato único é exagero.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Dispare em linguagem natural</strong><span class="text-neutral-400"> — nomeie o método e o leitor-alvo; o resto é o pipeline.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Cinco lentes em paralelo + uma nota curta</strong><span class="text-neutral-400"> — convergência e divergência, nêo o despejo dos briefings.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Abra o HTML e itere</strong><span class="text-neutral-400"> — <code class="font-mono">xdg-open</code>, e peça a 6ª lente / uma V3 para fechar o ponto cego.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3><p class="text-neutral-300">3.1 — Anatomia do relatório HTML</p></div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para Trilha</a>
-<a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="../trilha3/modulo-3-1.html">Trilha 3: 3.1 →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>STORM Research · Curso ARCKHÉ · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p></div>
-</footer>
-<script>
-    (function () {
+start "" storm-reports\<span class="text-yellow-400">&lt;slug&gt;</span>-briefing.html</pre> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🟡</span> O que é o &lt;slug&gt;</h3> <p class="text-neutral-300 text-sm">O <code class="font-mono">&lt;slug&gt;</code> é o seu tópico em kebab-case, derivado na Fase 0. "Agentes de voz para clínicas" vira <code class="font-mono">agentes-de-voz-para-clinicas</code>, e o arquivo fica <code class="font-mono">storm-reports/agentes-de-voz-para-clinicas-briefing.html</code>. Não lembra o nome? Rode <code class="font-mono">ls storm-reports/</code>.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-4#topico-6" id="topico-6"> <div class="flex items-center justify-between gap-4 mb-6 flex-wrap"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🔁 Pedir V2/V3</h2> </div> <button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-4-t6-p1">O primeiro briefing raramente é o último. <strong class="text-neutral-100">Iterar é parte do método</strong>: o relatório aponta a "sexta lente ausente" — a perspectiva que ninguém cobriu. Pedir que o Claude rode essa lente e gere uma nova versão fecha o buraco mais óbvio do seu primeiro relatório.</p> <div class="bg-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <div class="flex items-center gap-2 mb-3"><span class="text-xs font-semibold uppercase tracking-wide text-blue-400">Copy-run</span><span class="text-xs text-neutral-500">cole no Claude Code</span></div> <p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">🎯 Objetivo:</span> rodar a sexta lente ausente e gerar uma nova versão do briefing.</p> <div class="bg-dark-900 rounded-lg border border-dark-600 p-4 mb-4"> <div class="flex items-center justify-between mb-2"><span class="text-xs font-mono text-neutral-500">prompt de iteração</span><span class="text-xs text-neutral-500">⌘/Ctrl+C</span></div> <pre class="font-mono text-sm text-neutral-200 overflow-x-auto leading-relaxed whitespace-pre-wrap">Rode a 6ª lente ausente (<span class="text-yellow-400">&lt;a lente que faltou&gt;</span>) sobre o mesmo tópico, verifique as novas citações e gere uma V3 do briefing.</pre> </div> <p class="text-neutral-300 text-sm mb-4"><span class="text-blue-400 font-semibold">✅ Como verificar:</span> um novo arquivo <code class="font-mono">storm-reports/&lt;slug&gt;-briefing-v3.html</code> (ou o mesmo atualizado) com a nova perspectiva integrada aos achados e o <strong>banner de verificação reescrito</strong> para as novas citações.</p> <div class="bg-dark-900/60 rounded-lg border border-dark-600 p-4"> <span class="text-xs text-neutral-500 block mb-1">outras iterações úteis</span> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">Aprofunde o achado <span class="text-yellow-400">&lt;N&gt;</span> com mais fontes primárias e atualize a nota de confiabilidade.</pre> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Iterar &gt; rodar do zero</h3> <p class="text-neutral-300 text-sm">Cada versão herda a verificação já feita e só acrescenta o que faltava — sai mais barato que rodar um STORM novo. Mas lembre do teto: <strong>máximo cinco lentes por rodada e um verificador por cluster</strong>. A "6ª lente" é uma nova rodada focada, não inflar o painel.</p> </div> <div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-arckhé-check="modulo-2-4#q1"> <p class="font-medium mb-4">Auto-recuperação (opcional): qual destes dispara corretamente um Storm Research direcionado?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">"Me dê um resumo rápido sobre agentes de voz."</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">"Rode um Storm Research sobre agentes de voz. O leitor é dono de uma agência."</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">"Pesquise tudo sobre agentes de voz com 100 agentes."</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span><span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Bom tópico = tem mais de um lado</strong><span class="text-neutral-400"> — multi-perspectiva e afirmações checáveis; fato único é exagero.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Dispare em linguagem natural</strong><span class="text-neutral-400"> — nomeie o método e o leitor-alvo; o resto é o pipeline.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Cinco lentes em paralelo + uma nota curta</strong><span class="text-neutral-400"> — convergência e divergência, não o despejo dos briefings.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Abra o HTML e itere</strong><span class="text-neutral-400"> — <code class="font-mono">xdg-open</code>, e peça a 6ª lente / uma V3 para fechar o ponto cego.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3><p class="text-neutral-300">3.1 — Anatomia do relatório HTML</p></div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para Trilha</a> <a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="../trilha3/modulo-3-1.html">Trilha 3: 3.1 →</a> </div> </div> </section> </main> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>STORM Research · Curso ARCKHÉ · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></p></div> </footer> <script> (function () {
       const themeToggle = document.getElementById('theme-toggle');
       const darkIcon = document.getElementById('theme-toggle-dark-icon');
       const lightIcon = document.getElementById('theme-toggle-light-icon');
@@ -547,23 +92,16 @@ start "" storm-reports\<span class="text-yellow-400">&lt;slug&gt;</span>-briefin
         sync(); if (window.ARCKHÉ && ARCKHÉ.applyPrefs) try { ARCKHÉ.applyPrefs(); } catch(e){}
       });
     })();
-    function openModal(){} function closeModal(){}
-  </script>
-<script src="../../assets/learn.js"></script>
-<script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') window.ARCKHÉ.init();
+    function openModal(){} function closeModal(){} </script> <script src="../../assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') window.ARCKHÉ.init();
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ARCKHÉ && ARCKHÉ.registerCheck) {
         ARCKHÉ.registerCheck('modulo-2-4#q1', {
           answer: 1,
           explain: {
-            0: 'Isso pede uma busca rápida, nêo invoca a skill — sem cinco lentes nem verificaçêo.',
-            1: 'Exato: nomeia o método e o leitor-alvo, entêo a Fase 0 mira a seçêo prática em você.',
-            2: 'STORM nêo infla agentes — sêo cinco lentes deliberadas, nêo cem agentes idênticos.'
+            0: 'Isso pede uma busca rápida, não invoca a skill — sem cinco lentes nem verificação.',
+            1: 'Exato: nomeia o método e o leitor-alvo, então a Fase 0 mira a seção prática em você.',
+            2: 'STORM não infla agentes — são cinco lentes deliberadas, não cem agentes idênticos.'
           }
         });
       }
-    });
-  </script>
-</body>
-</html>
+    }); </script> </body> </html> 

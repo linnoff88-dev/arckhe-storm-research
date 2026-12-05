@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="es">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="storm-research" name="ARCKHÉ-course"/>
-<meta content="Curso STORM Research — investigación multiperspectiva verificada con Claude. Cinco perspectivas de especialistas, mapa de contradicciones y verificación de fuentes, todo empaquetado en una skill de Claude Code." name="description"/>
-<!-- ANTI-FOUC: aplica tema/leitura ANTES do primeiro paint (default dark no erro) -->
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="storm-research" name="ARCKHÉ-course"> <meta content="Curso STORM Research — investigación multiperspectiva verificada con Claude. Cinco perspectivas de especialistas, mapa de contradicciones y verificación de fuentes, todo empaquetado en una skill de Claude Code." name="description"> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -38,24 +59,13 @@
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%');
       s.setProperty('--accent', 'hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; } catch(e){} }
-  })();
-  </script>
-<title>STORM Research — investigación verificada desde múltiples perspectivas con Claude</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+  })(); </script> <title>STORM Research — investigación verificada desde múltiples perspectivas con Claude</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: {
         primary: '#6C67BD',
         dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
       } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../assets/learn.css" rel="stylesheet"/>
-<!-- Manifesto do curso (IDENTICO em todas as paginas) -->
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "storm-research",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -76,363 +86,7 @@
         { "id": "3-4", "title": "3.4 Boas praticas e armadilhas", "topics": 6, "href": "curso/trilha3/modulo-3-4.html" }
       ]}
     ]
-  }
-  </script>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    [data-ARCKHÉ-topic], [id^="topico-"], [id^="modulo-"] { scroll-margin-top: 5rem; }
-
-    /* ===== Light mode (base) ===== */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* ===== Light mode (acentos das 3 trilhas) ===== */
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5,150,105,0.18); }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .group:hover .group-hover\:text-emerald-400 { color: #059669; }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37,99,235,0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .group:hover .group-hover\:text-blue-400 { color: #2563eb; }
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
-
-    /* ===== Light mode (gradientes + especiais + nav) ===== */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    /* ===== Dark mode bordas suavizadas ===== */
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-
-    /* ===== SVG ilustrativo: conter intensidade no tema claro ===== */
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-    @keyframes wf-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
-    @media (prefers-reduced-motion: no-preference) {
-      .wf-a { animation: wf-pulse 2.6s ease-in-out infinite; }
-      .wf-a:nth-child(2){animation-delay:.25s} .wf-a:nth-child(3){animation-delay:.5s}
-      .wf-a:nth-child(4){animation-delay:.75s} .wf-a:nth-child(5){animation-delay:1s}
-    }
-  </style>
-<link href="https://linnoff88-dev.github.io/arckhe-storm-research/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-storm-research/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-storm-research/es/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:text-emerald-400 focus:rounded-lg" href="#conteudo">Saltar al contenido</a>
-<!-- ===== NAV ===== -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="index.html">
-<span class="text-2xl">🌩️</span>
-<span class="font-bold text-lg hidden sm:inline">STORM Research</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="curso/trilha1/index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="curso/trilha2/index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">Practica</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="curso/trilha3/index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Avanzado</span>
-</a>
-<button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-ARCKHÉ-journey-open="" type="button">
-<span aria-hidden="true">◷</span><span>Mi recorrido</span>
-<span aria-hidden="true" class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
-</button>
-<div class="relative">
-<button aria-expanded="false" aria-haspopup="true" class="ARCKHÉ-appearance-trigger" data-ARCKHÉ-appearance-toggle="#appearance-pop" title="Apariencia y lectura" type="button">
-<span aria-hidden="true">◑</span><span class="hidden sm:inline text-sm">Apariencia</span>
-</button>
-<div class="ARCKHÉ-appearance-pop" data-ARCKHÉ-appearance="" data-open="false" id="appearance-pop" style="right:0;">
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Tema</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Oscuro</button>
-<button data-ARCKHÉ-set-theme="claro" type="button">Claro</button>
-<button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button>
-<button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Fuente</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-font="inter" type="button">Inter</button>
-<button data-ARCKHÉ-set-font="system" type="button">Sistema</button>
-<button data-ARCKHÉ-set-font="leitura" type="button">Lectura</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Tamaño</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-fontscale="100" type="button">A</button>
-<button data-ARCKHÉ-set-fontscale="112" type="button">A+</button>
-<button data-ARCKHÉ-set-fontscale="125" type="button">A++</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Interlineado</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button>
-<button data-ARCKHÉ-set-leading="1.7" type="button">Cómodo</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Acento</span>
-<div class="ARCKHÉ-accent-grid">
-<button data-accent="emerald" data-ARCKHÉ-set-accent="emerald" title="Esmeralda" type="button"></button>
-<button data-accent="blue" data-ARCKHÉ-set-accent="blue" title="Azul" type="button"></button>
-<button data-accent="purple" data-ARCKHÉ-set-accent="purple" title="Morado" type="button"></button>
-<button data-accent="amber" data-ARCKHÉ-set-accent="amber" title="Ámbar" type="button"></button>
-<button data-accent="teal" data-ARCKHÉ-set-accent="teal" title="Teal" type="button"></button>
-<button data-accent="rose" data-ARCKHÉ-set-accent="rose" title="Rosa" type="button"></button>
-</div>
-</div>
-</div>
-</div>
-<button aria-label="Alternar entre claro y oscuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle" title="Alternar entre claro y oscuro">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<main id="conteudo">
-<!-- ===== HERO ===== -->
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-900 to-dark-900 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-<img alt="STORM Research — Claude se convierte en un equipo de nivel PhD: cinco lentes (practitioner, academic, skeptic, economist, historian) convergen en una IA que genera un informe HTML con fuentes 100% verificadas y citas con enlaces." class="w-full h-auto rounded-2xl border border-emerald-500/30 shadow-2xl mb-10" src="../assets/img/hero.png"/>
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-5">MÉTODO STORM · STANFORD · CLAUDE CODE</span>
-<h1 class="text-4xl sm:text-5xl font-bold mb-5 leading-tight">Deja de investigar con<br/><span class="text-emerald-400">un solo ángulo.</span></h1>
-<p class="text-lg text-neutral-300 max-w-3xl mb-8 leading-relaxed">
-          STORM transforma un tema en un <strong class="text-neutral-100">briefing HTML multiperspectiva</strong>:
-          cinco especialistas investigan el tema en paralelo, un mapa cruza los puntos en los que se contradicen, y
-          <strong class="text-emerald-400">cada cita se comprueba frente a la fuente primaria</strong> antes de que confíes.
-          Todo empaquetado en una <em>skill</em> de Claude Code que instalas en minutos.
-        </p>
-<!-- progresso do curso -->
-<div class="bg-dark-800/60 rounded-xl border border-dark-600 p-5 mb-8 max-w-md">
-<div aria-label="Progreso del curso" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-ARCKHÉ-meter="curso" role="progressbar">
-<div class="ARCKHÉ-meter-label flex items-center justify-between mb-2">
-<strong class="text-sm">Tu progreso en el curso</strong>
-<span class="ARCKHÉ-meter-pct text-emerald-400 font-bold">0%</span>
-</div>
-<div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div>
-<span class="ARCKHÉ-meter-count text-xs text-neutral-400">0 de 66 temas</span>
-</div>
-</div>
-<div class="flex flex-col sm:flex-row gap-3">
-<a class="inline-flex items-center justify-center px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold transition-colors" href="curso/trilha1/index.html">Empezar por la Ruta 1 →</a>
-<a class="inline-flex items-center justify-center px-6 py-3 bg-dark-700 hover:bg-dark-600 text-neutral-100 rounded-lg font-semibold transition-colors" href="#baixar">⬇️ Descargar la skill + la plantilla</a>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- ===== HERO SVG: fan-out das 5 lentes ===== -->
-<section class="mb-16">
-<h2 class="text-2xl font-bold mb-2">Cómo trabaja STORM</h2>
-<p class="text-neutral-400 mb-6 max-w-3xl">Un tema activa <strong class="text-emerald-400">cinco perspectivas en paralelo</strong>; convergen en un informe; los verificadores comprueban cada fuente. Un solo prompt solo ve una fracción de todo esto.</p>
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="Un tema activa cinco perspectivas de expertos en paralelo que convergen en un único briefing verificado" class="w-full h-auto" role="img" viewbox="0 0 1000 240">
-<defs>
-<lineargradient id="lp-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="lp-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="lp-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="lp-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-<marker id="lp-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-</defs>
-<rect fill="url(#lp-grid)" height="240" width="1000" x="0" y="0"></rect>
-<g fill="none" opacity="0.65" stroke="#34d399" stroke-width="2">
-<path d="M196,120 C300,120 320,38 452,38" marker-end="url(#lp-ah)"></path>
-<path d="M196,120 C300,120 320,79 452,79" marker-end="url(#lp-ah)"></path>
-<path d="M196,120 L452,120" marker-end="url(#lp-ah)"></path>
-<path d="M196,120 C300,120 320,161 452,161" marker-end="url(#lp-ah)"></path>
-<path d="M196,120 C300,120 320,202 452,202" marker-end="url(#lp-ah)"></path>
-</g>
-<g fill="none" opacity="0.55" stroke="#697B93" stroke-width="2">
-<path d="M588,38  C700,38 720,120 800,120" marker-end="url(#lp-ahc)"></path>
-<path d="M588,79  C700,79 720,120 800,120" marker-end="url(#lp-ahc)"></path>
-<path d="M588,120 L800,120" marker-end="url(#lp-ahc)"></path>
-<path d="M588,161 C700,161 720,120 800,120" marker-end="url(#lp-ahc)"></path>
-<path d="M588,202 C700,202 720,120 800,120" marker-end="url(#lp-ahc)"></path>
-</g>
-<g filter="url(#lp-glow)"><rect fill="#0e2018" height="64" rx="14" stroke="url(#lp-grad)" stroke-width="2.5" width="156" x="40" y="88"></rect></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="19" font-weight="600" text-anchor="middle" x="118" y="114">Tema</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="118" y="134">+ lector objetivo</text>
-<g font-family="Inter,sans-serif" font-size="12.5" font-weight="600">
-<g class="wf-a"><rect fill="#0e1b26" height="32" rx="9" stroke="#697B93" stroke-width="2" width="136" x="452" y="22"></rect><text fill="#bfe6ff" text-anchor="middle" x="520" y="43">🛠️ práctico</text></g>
-<g class="wf-a"><rect fill="#0e1b26" height="32" rx="9" stroke="#697B93" stroke-width="2" width="136" x="452" y="63"></rect><text fill="#bfe6ff" text-anchor="middle" x="520" y="84">🎓 académico</text></g>
-<g class="wf-a"><rect fill="#0e1b26" height="32" rx="9" stroke="#697B93" stroke-width="2" width="136" x="452" y="104"></rect><text fill="#bfe6ff" text-anchor="middle" x="520" y="125">🔍 escéptico</text></g>
-<g class="wf-a"><rect fill="#0e1b26" height="32" rx="9" stroke="#697B93" stroke-width="2" width="136" x="452" y="145"></rect><text fill="#bfe6ff" text-anchor="middle" x="520" y="166">💰 economista</text></g>
-<g class="wf-a"><rect fill="#0e1b26" height="32" rx="9" stroke="#697B93" stroke-width="2" width="136" x="452" y="186"></rect><text fill="#bfe6ff" text-anchor="middle" x="520" y="207">🏛️ historiador</text></g>
-</g>
-<g filter="url(#lp-glow)"><rect fill="#0e2018" height="72" rx="14" stroke="url(#lp-grad)" stroke-width="2.5" width="160" x="800" y="84"></rect></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle" x="880" y="112">Briefing</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="880" y="132">verificado</text>
-</svg>
-</div>
-<p class="text-xs text-neutral-500">Diagrama ilustrativo: los cuadros en cian son los agentes paralelos (las cinco perspectivas); el verde es el tema de entrada y el briefing final.</p>
-</section>
-<!-- ===== AS CINCO LENTES ===== -->
-<section class="mb-16">
-<h2 class="text-2xl font-bold mb-2">Las cinco perspectivas</h2>
-<p class="text-neutral-400 mb-6 max-w-3xl">Cada lente es un especialista con prioridades propias: el <strong class="text-neutral-100">escéptico</strong> lo cuestiona todo, el <strong class="text-neutral-100">economista</strong> sigue el dinero, el <strong class="text-neutral-100">historiador</strong> busca patrones, el <strong class="text-neutral-100">académico</strong> exige rigor y el <strong class="text-neutral-100">profesional</strong> aporta la práctica. Juntos, cubren lo que un solo ángulo pasa por alto.</p>
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 overflow-hidden">
-<img alt="Las cinco perspectivas del método STORM como personajes 3D: Skeptic (cuestiona todo), Economist (análisis de impacto), Historian (contexto y patrones), Academic (rigor científico) y Practitioner (experiencia práctica)." class="w-full h-auto rounded-xl" loading="lazy" src="../assets/img/lentes.png"/>
-</div>
-<p class="text-xs text-neutral-500 mt-2">Conoces cada lente en detalle en la Ruta 1 (Módulo 1.2).</p>
-</section>
-<!-- ===== O QUE É ===== -->
-<section class="mb-16">
-<h2 class="text-2xl font-bold mb-6">Lo que vas a aprender</h2>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-3">TRILHA 1 · FUNDAMENTOS</span>
-<h3 class="text-xl font-bold mb-2">Por qué múltiples perspectivas</h3>
-<p class="text-neutral-400 text-sm">El punto ciego del prompt único, las cinco lentes de especialistas y los tres pilares: subagentes, mapa de contradicciones y verificación de fuentes.</p>
-</div>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6">
-<span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-3">TRILHA 2 · PRÁCTICA</span>
-<h3 class="text-xl font-bold mb-2">Instalar y ejecutar</h3>
-<p class="text-neutral-400 text-sm">La anatomía de la skill, cómo instalarla en Claude Code (y en Codex), el pipeline de 4 fases y tu primer informe completo, de principio a fin.</p>
-</div>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-3">TRILHA 3 · AVANZADO</span>
-<h3 class="text-xl font-bold mb-2">Dominar y ampliar</h3>
-<p class="text-neutral-400 text-sm">Leer el informe HTML, confiar en el sistema de verificación, personalizar las lentes (la 6.ª lente) y conocer las protecciones que distinguen STORM de un informe común.</p>
-</div>
-</div>
-</section>
-<!-- ===== MAPA DAS TRILHAS ===== -->
-<section class="mb-16">
-<h2 class="text-2xl font-bold mb-6">Mapa del curso</h2>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-<!-- T1 -->
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-6 transition-all block" href="curso/trilha1/index.html">
-<div class="flex items-center justify-between mb-3">
-<span class="text-emerald-400 font-bold">Trilha 1</span>
-<span class="text-xs text-neutral-500">3 módulos · 18 temas</span>
-</div>
-<h3 class="text-lg font-semibold mb-2 group-hover:text-emerald-400 transition-colors">🟢 Fundamentos</h3>
-<p class="text-sm text-neutral-400 mb-4">Por qué STORM supera al prompt único.</p>
-<div aria-label="Progreso de la ruta 1" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-ARCKHÉ-meter="trilha:1" role="progressbar">
-<div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div>
-<span class="ARCKHÉ-meter-count text-xs text-neutral-500">0 de 18</span>
-</div>
-</a>
-<!-- T2 -->
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-6 transition-all block" href="curso/trilha2/index.html">
-<div class="flex items-center justify-between mb-3">
-<span class="text-blue-400 font-bold">Trilha 2</span>
-<span class="text-xs text-neutral-500">4 módulos · 24 temas</span>
-</div>
-<h3 class="text-lg font-semibold mb-2 group-hover:text-blue-400 transition-colors">🔵 Práctica</h3>
-<p class="text-sm text-neutral-400 mb-4">Instalar, configurar y ejecutar la skill.</p>
-<div aria-label="Progreso de la ruta 2" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-ARCKHÉ-meter="trilha:2" role="progressbar">
-<div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div>
-<span class="ARCKHÉ-meter-count text-xs text-neutral-500">0 de 24</span>
-</div>
-</a>
-<!-- T3 -->
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-purple-500/30 p-6 transition-all block" href="curso/trilha3/index.html">
-<div class="flex items-center justify-between mb-3">
-<span class="text-purple-400 font-bold">Trilha 3</span>
-<span class="text-xs text-neutral-500">4 módulos · 24 temas</span>
-</div>
-<h3 class="text-lg font-semibold mb-2 group-hover:text-purple-400 transition-colors">🟣 Avanzado</h3>
-<p class="text-sm text-neutral-400 mb-4">Leer, confiar y ampliar el informe.</p>
-<div aria-label="Progreso de la ruta 3" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-ARCKHÉ-meter="trilha:3" role="progressbar">
-<div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div>
-<span class="ARCKHÉ-meter-count text-xs text-neutral-500">0 de 24</span>
-</div>
-</a>
-</div>
-</section>
-<!-- ===== DOWNLOAD ===== -->
-<section class="mb-16 scroll-mt-20" id="baixar">
-<div class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 rounded-2xl border border-emerald-500/30 p-8">
-<h2 class="text-2xl font-bold mb-3 flex items-center"><span class="mr-3">⬇️</span> Descarga la skill y la plantilla</h2>
-<p class="text-neutral-300 mb-2 max-w-3xl">Los dos archivos que componen la skill <code class="font-mono text-emerald-400 text-sm">storm-research</code>. Ponlos en <code class="font-mono text-sm bg-dark-900/60 px-2 py-0.5 rounded">.claude/skills/arckhe-storm-research/</code> y la skill funciona, sin dependencias, scripts ni servicios de pago.</p>
-<p class="text-xs text-neutral-500 mb-6">La Ruta 2 enseña la instalación paso a paso. Disponible en portugués e inglés.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="bg-dark-900/50 rounded-xl border border-dark-600 p-5">
-<h3 class="font-semibold text-emerald-400 mb-1">📄 SKILL.md</h3>
-<p class="text-sm text-neutral-400 mb-4">El prompt maestro del pipeline STORM en 4 fases.</p>
-<div class="flex flex-wrap gap-2">
-<a class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors" download="" href="../assets/downloads/storm-research.SKILL.pt.md">PT-BR ⬇️</a>
-<a class="px-4 py-2 text-sm bg-dark-700 hover:bg-dark-600 rounded-lg transition-colors" download="" href="../assets/downloads/storm-research.SKILL.en.md">EN ⬇️</a>
-</div>
-</div>
-<div class="bg-dark-900/50 rounded-xl border border-dark-600 p-5">
-<h3 class="font-semibold text-emerald-400 mb-1">🎨 report-template.html</h3>
-<p class="text-sm text-neutral-400 mb-4">La plantilla HTML del briefing: se clona, nunca se vuelve a crear.</p>
-<div class="flex flex-wrap gap-2">
-<a class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors" download="" href="assets/downloads/report-template.pt.html">PT-BR ⬇️</a>
-<a class="px-4 py-2 text-sm bg-dark-700 hover:bg-dark-600 rounded-lg transition-colors" download="" href="assets/downloads/report-template.en.html">EN ⬇️</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ===== CRÉDITOS ===== -->
-<section class="mb-4">
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Acerca del método</h3>
-<p class="text-neutral-300 text-sm leading-relaxed">STORM es un método de investigación desde múltiples perspectivas originado en Stanford. Este curso enseña la versión operativa empaquetada como skill de Claude Code —cinco lentes, mapa de contradicciones y verificación de citas— y muestra cómo adaptarla a tu trabajo.</p>
-</div>
-</section>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>STORM Research · Curso ARCKHÉ · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p>
-</div>
-<!-- ARCKHÉ-backlink:v1 -->
-<p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Ficha completa de este curso en ARCKHÉ AI</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Guía: cómo aprender inteligencia artificial</a></p>
-<!-- /ARCKHÉ-backlink:v1 -->
-</footer>
-<!-- ===== SCRIPTS NÚCLEO v1 ===== -->
-<script>
-    function toggleTopic(button) {
+  } </script> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}[data-ARCKHÉ-topic],[id^=modulo-],[id^=topico-]{scroll-margin-top:5rem}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:bg-emerald-500\/30:hover{background-color:rgba(5,150,105,.18)}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .group:hover .group-hover\:text-emerald-400{color:#059669}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .group:hover .group-hover\:text-blue-400{color:#2563eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .group:hover .group-hover\:text-purple-400{color:#7c3aed}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@keyframes wf-pulse{0%,100%{opacity:.55}50%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wf-a{animation:wf-pulse 2.6s ease-in-out infinite}.wf-a:nth-child(2){animation-delay:.25s}.wf-a:nth-child(3){animation-delay:.5s}.wf-a:nth-child(4){animation-delay:.75s}.wf-a:nth-child(5){animation-delay:1s}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-storm-research/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-storm-research/en/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-storm-research/es/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:text-emerald-400 focus:rounded-lg" href="#conteudo">Saltar al contenido</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="index.html"> <span class="text-2xl">🌩️</span> <span class="font-bold text-lg hidden sm:inline">STORM Research</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="curso/trilha1/index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="curso/trilha2/index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Practica</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="curso/trilha3/index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Avanzado</span> </a> <button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-arckhé-journey-open="" type="button"> <span aria-hidden="true">◷</span><span>Mi recorrido</span> <span aria-hidden="true" class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge=""></span> </button> <div class="relative"> <button aria-expanded="false" aria-haspopup="true" class="ARCKHÉ-appearance-trigger" data-arckhé-appearance-toggle="#appearance-pop" title="Apariencia y lectura" type="button"> <span aria-hidden="true">◑</span><span class="hidden sm:inline text-sm">Apariencia</span> </button> <div class="ARCKHÉ-appearance-pop" data-arckhé-appearance="" data-open="false" id="appearance-pop" style="right:0"> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Tema</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-theme="ARCKHÉ-dark" type="button">Oscuro</button> <button data-arckhé-set-theme="claro" type="button">Claro</button> <button data-arckhé-set-theme="sepia" type="button">Sepia</button> <button data-arckhé-set-theme="contraste" type="button">Alto contraste</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Fuente</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-font="inter" type="button">Inter</button> <button data-arckhé-set-font="system" type="button">Sistema</button> <button data-arckhé-set-font="leitura" type="button">Lectura</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Tamaño</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-fontscale="100" type="button">A</button> <button data-arckhé-set-fontscale="112" type="button">A+</button> <button data-arckhé-set-fontscale="125" type="button">A++</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Interlineado</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-leading="1.45" type="button">Compacto</button> <button data-arckhé-set-leading="1.7" type="button">Cómodo</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Acento</span> <div class="ARCKHÉ-accent-grid"> <button data-accent="emerald" data-arckhé-set-accent="emerald" title="Esmeralda" type="button"></button> <button data-accent="blue" data-arckhé-set-accent="blue" title="Azul" type="button"></button> <button data-accent="purple" data-arckhé-set-accent="purple" title="Morado" type="button"></button> <button data-accent="amber" data-arckhé-set-accent="amber" title="Ámbar" type="button"></button> <button data-accent="teal" data-arckhé-set-accent="teal" title="Teal" type="button"></button> <button data-accent="rose" data-arckhé-set-accent="rose" title="Rosa" type="button"></button> </div> </div> </div> </div> <button aria-label="Alternar entre claro y oscuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle" title="Alternar entre claro y oscuro"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <main id="conteudo"> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-900 to-dark-900 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16"> <img alt="STORM Research — Claude se convierte en un equipo de nivel PhD: cinco lentes (practitioner, academic, skeptic, economist, historian) convergen en una IA que genera un informe HTML con fuentes 100% verificadas y citas con enlaces." class="w-full h-auto rounded-2xl border border-emerald-500/30 shadow-2xl mb-10" src="../assets/img/hero.png"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-5">MÉTODO STORM · STANFORD · CLAUDE CODE</span> <h1 class="text-4xl sm:text-5xl font-bold mb-5 leading-tight">Deja de investigar con<br><span class="text-emerald-400">un solo ángulo.</span></h1> <p class="text-lg text-neutral-300 max-w-3xl mb-8 leading-relaxed"> STORM transforma un tema en un <strong class="text-neutral-100">briefing HTML multiperspectiva</strong>: cinco especialistas investigan el tema en paralelo, un mapa cruza los puntos en los que se contradicen, y <strong class="text-emerald-400">cada cita se comprueba frente a la fuente primaria</strong> antes de que confíes. Todo empaquetado en una <em>skill</em> de Claude Code que instalas en minutos. </p> <div class="bg-dark-800/60 rounded-xl border border-dark-600 p-5 mb-8 max-w-md"> <div aria-label="Progreso del curso" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-arckhé-meter="curso" role="progressbar"> <div class="ARCKHÉ-meter-label flex items-center justify-between mb-2"> <strong class="text-sm">Tu progreso en el curso</strong> <span class="ARCKHÉ-meter-pct text-emerald-400 font-bold">0%</span> </div> <div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div> <span class="ARCKHÉ-meter-count text-xs text-neutral-400">0 de 66 temas</span> </div> </div> <div class="flex flex-col sm:flex-row gap-3"> <a class="inline-flex items-center justify-center px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold transition-colors" href="curso/trilha1/index.html">Empezar por la Ruta 1 →</a> <a class="inline-flex items-center justify-center px-6 py-3 bg-dark-700 hover:bg-dark-600 text-neutral-100 rounded-lg font-semibold transition-colors" href="#baixar">⬇️ Descargar la skill + la plantilla</a> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16"> <h2 class="text-2xl font-bold mb-2">Cómo trabaja STORM</h2> <p class="text-neutral-400 mb-6 max-w-3xl">Un tema activa <strong class="text-emerald-400">cinco perspectivas en paralelo</strong>; convergen en un informe; los verificadores comprueban cada fuente. Un solo prompt solo ve una fracción de todo esto.</p> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="Un tema activa cinco perspectivas de expertos en paralelo que convergen en un único briefing verificado" class="w-full h-auto" role="img" viewbox="0 0 1000 240"> <defs> <lineargradient id="lp-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="lp-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="lp-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern> <marker id="lp-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker> <marker id="lp-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> </defs> <rect fill="url(#lp-grid)" height="240" width="1000" x="0" y="0"></rect> <g fill="none" opacity="0.65" stroke="#34d399" stroke-width="2"> <path d="M196,120 C300,120 320,38 452,38" marker-end="url(#lp-ah)"></path> <path d="M196,120 C300,120 320,79 452,79" marker-end="url(#lp-ah)"></path> <path d="M196,120 L452,120" marker-end="url(#lp-ah)"></path> <path d="M196,120 C300,120 320,161 452,161" marker-end="url(#lp-ah)"></path> <path d="M196,120 C300,120 320,202 452,202" marker-end="url(#lp-ah)"></path> </g> <g fill="none" opacity="0.55" stroke="#697B93" stroke-width="2"> <path d="M588,38  C700,38 720,120 800,120" marker-end="url(#lp-ahc)"></path> <path d="M588,79  C700,79 720,120 800,120" marker-end="url(#lp-ahc)"></path> <path d="M588,120 L800,120" marker-end="url(#lp-ahc)"></path> <path d="M588,161 C700,161 720,120 800,120" marker-end="url(#lp-ahc)"></path> <path d="M588,202 C700,202 720,120 800,120" marker-end="url(#lp-ahc)"></path> </g> <g filter="url(#lp-glow)"><rect fill="#0e2018" height="64" rx="14" stroke="url(#lp-grad)" stroke-width="2.5" width="156" x="40" y="88"></rect></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="19" font-weight="600" text-anchor="middle" x="118" y="114">Tema</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="118" y="134">+ lector objetivo</text> <g font-family="Inter,sans-serif" font-size="12.5" font-weight="600"> <g class="wf-a"><rect fill="#0e1b26" height="32" rx="9" stroke="#697B93" stroke-width="2" width="136" x="452" y="22"></rect><text fill="#bfe6ff" text-anchor="middle" x="520" y="43">🛠️ práctico</text></g> <g class="wf-a"><rect fill="#0e1b26" height="32" rx="9" stroke="#697B93" stroke-width="2" width="136" x="452" y="63"></rect><text fill="#bfe6ff" text-anchor="middle" x="520" y="84">🎓 académico</text></g> <g class="wf-a"><rect fill="#0e1b26" height="32" rx="9" stroke="#697B93" stroke-width="2" width="136" x="452" y="104"></rect><text fill="#bfe6ff" text-anchor="middle" x="520" y="125">🔍 escéptico</text></g> <g class="wf-a"><rect fill="#0e1b26" height="32" rx="9" stroke="#697B93" stroke-width="2" width="136" x="452" y="145"></rect><text fill="#bfe6ff" text-anchor="middle" x="520" y="166">💰 economista</text></g> <g class="wf-a"><rect fill="#0e1b26" height="32" rx="9" stroke="#697B93" stroke-width="2" width="136" x="452" y="186"></rect><text fill="#bfe6ff" text-anchor="middle" x="520" y="207">🏛️ historiador</text></g> </g> <g filter="url(#lp-glow)"><rect fill="#0e2018" height="72" rx="14" stroke="url(#lp-grad)" stroke-width="2.5" width="160" x="800" y="84"></rect></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle" x="880" y="112">Briefing</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="880" y="132">verificado</text> </svg> </div> <p class="text-xs text-neutral-500">Diagrama ilustrativo: los cuadros en cian son los agentes paralelos (las cinco perspectivas); el verde es el tema de entrada y el briefing final.</p> </section> <section class="mb-16"> <h2 class="text-2xl font-bold mb-2">Las cinco perspectivas</h2> <p class="text-neutral-400 mb-6 max-w-3xl">Cada lente es un especialista con prioridades propias: el <strong class="text-neutral-100">escéptico</strong> lo cuestiona todo, el <strong class="text-neutral-100">economista</strong> sigue el dinero, el <strong class="text-neutral-100">historiador</strong> busca patrones, el <strong class="text-neutral-100">académico</strong> exige rigor y el <strong class="text-neutral-100">profesional</strong> aporta la práctica. Juntos, cubren lo que un solo ángulo pasa por alto.</p> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 overflow-hidden"> <img alt="Las cinco perspectivas del método STORM como personajes 3D: Skeptic (cuestiona todo), Economist (análisis de impacto), Historian (contexto y patrones), Academic (rigor científico) y Practitioner (experiencia práctica)." class="w-full h-auto rounded-xl" loading="lazy" src="../assets/img/lentes.png"> </div> <p class="text-xs text-neutral-500 mt-2">Conoces cada lente en detalle en la Ruta 1 (Módulo 1.2).</p> </section> <section class="mb-16"> <h2 class="text-2xl font-bold mb-6">Lo que vas a aprender</h2> <div class="grid grid-cols-1 md:grid-cols-3 gap-6"> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-3">TRILHA 1 · FUNDAMENTOS</span> <h3 class="text-xl font-bold mb-2">Por qué múltiples perspectivas</h3> <p class="text-neutral-400 text-sm">El punto ciego del prompt único, las cinco lentes de especialistas y los tres pilares: subagentes, mapa de contradicciones y verificación de fuentes.</p> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-3">TRILHA 2 · PRÁCTICA</span> <h3 class="text-xl font-bold mb-2">Instalar y ejecutar</h3> <p class="text-neutral-400 text-sm">La anatomía de la skill, cómo instalarla en Claude Code (y en Codex), el pipeline de 4 fases y tu primer informe completo, de principio a fin.</p> </div> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-3">TRILHA 3 · AVANZADO</span> <h3 class="text-xl font-bold mb-2">Dominar y ampliar</h3> <p class="text-neutral-400 text-sm">Leer el informe HTML, confiar en el sistema de verificación, personalizar las lentes (la 6.ª lente) y conocer las protecciones que distinguen STORM de un informe común.</p> </div> </div> </section> <section class="mb-16"> <h2 class="text-2xl font-bold mb-6">Mapa del curso</h2> <div class="grid grid-cols-1 lg:grid-cols-3 gap-6"> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-6 transition-all block" href="curso/trilha1/index.html"> <div class="flex items-center justify-between mb-3"> <span class="text-emerald-400 font-bold">Trilha 1</span> <span class="text-xs text-neutral-500">3 módulos · 18 temas</span> </div> <h3 class="text-lg font-semibold mb-2 group-hover:text-emerald-400 transition-colors">🟢 Fundamentos</h3> <p class="text-sm text-neutral-400 mb-4">Por qué STORM supera al prompt único.</p> <div aria-label="Progreso de la ruta 1" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-arckhé-meter="trilha:1" role="progressbar"> <div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div> <span class="ARCKHÉ-meter-count text-xs text-neutral-500">0 de 18</span> </div> </a> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-6 transition-all block" href="curso/trilha2/index.html"> <div class="flex items-center justify-between mb-3"> <span class="text-blue-400 font-bold">Trilha 2</span> <span class="text-xs text-neutral-500">4 módulos · 24 temas</span> </div> <h3 class="text-lg font-semibold mb-2 group-hover:text-blue-400 transition-colors">🔵 Práctica</h3> <p class="text-sm text-neutral-400 mb-4">Instalar, configurar y ejecutar la skill.</p> <div aria-label="Progreso de la ruta 2" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-arckhé-meter="trilha:2" role="progressbar"> <div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div> <span class="ARCKHÉ-meter-count text-xs text-neutral-500">0 de 24</span> </div> </a> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-purple-500/30 p-6 transition-all block" href="curso/trilha3/index.html"> <div class="flex items-center justify-between mb-3"> <span class="text-purple-400 font-bold">Trilha 3</span> <span class="text-xs text-neutral-500">4 módulos · 24 temas</span> </div> <h3 class="text-lg font-semibold mb-2 group-hover:text-purple-400 transition-colors">🟣 Avanzado</h3> <p class="text-sm text-neutral-400 mb-4">Leer, confiar y ampliar el informe.</p> <div aria-label="Progreso de la ruta 3" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter" data-arckhé-meter="trilha:3" role="progressbar"> <div class="ARCKHÉ-bar"><span class="ARCKHÉ-bar__fill"></span></div> <span class="ARCKHÉ-meter-count text-xs text-neutral-500">0 de 24</span> </div> </a> </div> </section> <section class="mb-16 scroll-mt-20" id="baixar"> <div class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 rounded-2xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-3 flex items-center"><span class="mr-3">⬇️</span> Descarga la skill y la plantilla</h2> <p class="text-neutral-300 mb-2 max-w-3xl">Los dos archivos que componen la skill <code class="font-mono text-emerald-400 text-sm">storm-research</code>. Ponlos en <code class="font-mono text-sm bg-dark-900/60 px-2 py-0.5 rounded">.claude/skills/arckhe-storm-research/</code> y la skill funciona, sin dependencias, scripts ni servicios de pago.</p> <p class="text-xs text-neutral-500 mb-6">La Ruta 2 enseña la instalación paso a paso. Disponible en portugués e inglés.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-900/50 rounded-xl border border-dark-600 p-5"> <h3 class="font-semibold text-emerald-400 mb-1">📄 SKILL.md</h3> <p class="text-sm text-neutral-400 mb-4">El prompt maestro del pipeline STORM en 4 fases.</p> <div class="flex flex-wrap gap-2"> <a class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors" download="" href="../assets/downloads/storm-research.SKILL.pt.md">PT-BR ⬇️</a> <a class="px-4 py-2 text-sm bg-dark-700 hover:bg-dark-600 rounded-lg transition-colors" download="" href="../assets/downloads/storm-research.SKILL.en.md">EN ⬇️</a> </div> </div> <div class="bg-dark-900/50 rounded-xl border border-dark-600 p-5"> <h3 class="font-semibold text-emerald-400 mb-1">🎨 report-template.html</h3> <p class="text-sm text-neutral-400 mb-4">La plantilla HTML del briefing: se clona, nunca se vuelve a crear.</p> <div class="flex flex-wrap gap-2"> <a class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors" download="" href="assets/downloads/report-template.pt.html">PT-BR ⬇️</a> <a class="px-4 py-2 text-sm bg-dark-700 hover:bg-dark-600 rounded-lg transition-colors" download="" href="assets/downloads/report-template.en.html">EN ⬇️</a> </div> </div> </div> </div> </section> <section class="mb-4"> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Acerca del método</h3> <p class="text-neutral-300 text-sm leading-relaxed">STORM es un método de investigación desde múltiples perspectivas originado en Stanford. Este curso enseña la versión operativa empaquetada como skill de Claude Code —cinco lentes, mapa de contradicciones y verificación de citas— y muestra cómo adaptarla a tu trabajo.</p> </div> </section> </div> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>STORM Research · Curso ARCKHÉ · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></p> </div> <p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Ficha completa de este curso en Arckhé</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Guía: cómo aprender inteligencia artificial</a></p> </footer> <script> function toggleTopic(button) {
       const topicItem = button.closest('.topic-item');
       const explanation = topicItem.querySelector('.topic-explanation');
       const moduleCard = button.closest('.bg-dark-800') || document;
@@ -458,10 +112,4 @@
     })();
     function openModal(id){ const m=document.getElementById(id); if(m){ m.classList.remove('hidden'); document.body.style.overflow='hidden'; } }
     function closeModal(){ document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden')); document.body.style.overflow='auto'; }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-  </script>
-<!-- ===== CAMADA DE APRENDIZAGEM ===== -->
-<script src="../assets/learn.js"></script>
-<script>if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') window.ARCKHÉ.init();</script>
-</body>
-</html>
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); }); </script> <script src="../assets/learn.js"></script> <script>if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') window.ARCKHÉ.init();</script> </body> </html> 
